@@ -432,3 +432,14 @@ COM 호출은 **Windows + HWP 설치**가 필요하므로 계층 분리가 곧 �
 **검증 결과:** basedpyright strict **0 errors**, ruff clean, round-trip 통합 테스트 **PASS**(`InsertText`→`GetTextFile("UNICODE")` 일치), HWP 프로세스 누수 없음.
 
 **산출물:** `hwp_automation/{_com.py, actions.py, core/hwp.py}`, `tests/test_insert_text.py`.
+
+---
+
+### 부록 E — 타입 전략 결정: generated.py는 참고용 (2026-06-10)
+
+PoC 후 방향 확정. **`generated.py`는 vendored 참고 카탈로그(어떤 액션·셋·필드·dispid가 존재하는지 조회용)로만 두고, 타입 소스로 삼지 않는다.** §5의 L1(`generated.pyi` 전체 자동 생성)은 **폐기**한다.
+
+- **정식 타입 경계 = 손으로 작성·확장하는 `hwp_automation/_com.py`의 Protocol.** 실제 사용하는 COM 표면만 명시적으로 타입화하고, 새 액션·필드는 `generated.py`를 참고해 Protocol에 추가한다.
+- **근거:** ① `generated.py`는 strict 5737 errors이고 dispatch 그래프 복원에 런타임 오버라이드가 필요(부록 B·C) — 전체 stub 유지비용이 크다. ② Protocol 경계는 작고 통제 가능하며, structural typing이라 런타임 객체와 구조만 맞으면 된다. ③ 카탈로그 조회로 충분하다.
+- **영향:** §6 코드 생성기는 (선택적) Protocol 스캐폴딩 보조로 격하. §9 로드맵의 L1 전체 stub 단계는 삭제. `tools/genstub.py`·`tools/probe_runtime.py`는 PoC 기록으로만 보존.
+
