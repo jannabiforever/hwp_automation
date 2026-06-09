@@ -1,0 +1,18 @@
+{
+  "languages": {
+    "Python": {
+      "formatter": {
+        "external": {
+          "command": "uv",
+          "arguments": [
+            "run",
+            "ruff",
+            "format",
+            "--stdin-filename",
+            "{buffer_path}",
+          ],
+        },
+      },
+    },
+  },
+}
