@@ -18,7 +18,7 @@ def test_save_as_open_roundtrip(tmp_path: Path) -> None:
     path = tmp_path / "roundtrip.hwp"
     sample = "라운드트립 본문"
     with Hwp() as hwp:
-        assert hwp.execute(InsertText(text=sample))
+        hwp.execute(InsertText(text=sample))
         assert hwp.save_as(str(path))
     assert path.exists()
 
@@ -38,7 +38,7 @@ def test_field_roundtrip() -> None:
 
 def test_pos_and_move() -> None:
     with Hwp() as hwp:
-        assert hwp.execute(InsertText(text="abc"))
+        hwp.execute(InsertText(text="abc"))
         end = hwp.get_pos()
         assert len(end) == 3
         assert hwp.move_pos(MoveId.TOP_OF_FILE)
@@ -49,6 +49,6 @@ def test_pos_and_move() -> None:
 
 def test_run_simple_action() -> None:
     with Hwp() as hwp:
-        assert hwp.execute(InsertText(text="hello"))
+        hwp.execute(InsertText(text="hello"))
         hwp.run("MoveDocBegin")  # 예외 없이 통과하면 성공
         assert hwp.get_pos()[1] == 0  # 첫 문단으로 이동

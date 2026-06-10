@@ -19,7 +19,7 @@ import pythoncom
 from win32com.client import gencache
 
 from ..enums import FieldNumber, FieldOption, FileFormat, MoveId, TextFormat
-from ..errors import HwpComError
+from ..errors import HwpActionError, HwpComError, HwpScanError
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -27,12 +27,22 @@ if TYPE_CHECKING:
 
     from .._com import HasHSet, HwpCom
     from ..actions import ParameterAction
+    from ..actions.table import TableCreation
+    from ..domain.table import Table
 
 _PROG_ID = "HWPFrame.HwpObject"
 _SECURITY_MODULE = ("FilePathCheckDLL", "FilePathCheckerModule")
 
 # COM 예외 타입 (win32com 환경에 따라 pythoncom.com_error 로 노출).
 _COM_ERROR: type[BaseException] = getattr(pythoncom, "com_error", Exception)
+
+# --- 본문 스캔 내부 상수 (스캔 프리미티브는 비공개 표면 — get_selected_text 전용) ---
+_SCAN_OPTION_DEFAULT = 0
+_SCAN_RANGE_SELECTION = 0x00FF  # 실측: 셀렉션 범위 스캔 (프로브 2차 B)
+_SCAN_MAX_CHUNKS = 10_000  # GetText 폭주 가드
+_SCAN_STATE_TEXT = 2
+_SCAN_STATE_NEXT_PARA = 3  # 실측(게이트 G5): "\r\n<다음 문단>" 페이로드 동반
+_SCAN_STATES_END = frozenset({0, 1})
 
 
 def _wrap_com[**P, R](
@@ -135,12 +145,20 @@ class Hwp:
 
     # --- 액션 ---
     @_wrap_com
-    def execute(self, action: ParameterAction) -> bool:
-        """액션 빌더를 실행한다 (GetDefault → fill → Execute)."""
+    def try_execute(self, action: ParameterAction) -> bool:
+        """액션 빌더를 실행한다 (GetDefault → fill → Execute). False 도 정상 흐름.
+
+        False 가 '정보'인 경우(프로브·기능 탐지) 전용. 일반 코드는 execute 를 쓸 것.
+        """
         pset = cast("HasHSet", getattr(self._raw.HParameterSet, action.set_name))
         self._raw.HAction.GetDefault(action.action_id, pset.HSet)
         action.fill(pset)
         return self._raw.HAction.Execute(action.action_id, pset.HSet)
+
+    def execute(self, action: ParameterAction) -> None:
+        """액션 빌더를 실행한다. Execute 가 False 면 ``HwpActionError``."""
+        if not self.try_execute(action):
+            raise HwpActionError(action.action_id)
 
     @_wrap_com
     def run(self, action_id: str) -> None:
@@ -235,3 +253,55 @@ class Hwp:
     def get_cur_field_name(self, option: FieldOption = FieldOption.NONE) -> str:
         """현재 캐럿 위치의 필드 이름을 얻는다 (없으면 빈 문자열)."""
         return self._raw.GetCurFieldName(int(option))
+
+    # --- 표 셀 이동 ---
+    @_wrap_com
+    def move_to_cell(self, row: int, col: int, *, select: bool = False) -> bool:
+        """캐럿이 속한 표의 (row, col) 셀로 이동한다 (0-based).
+
+        캐럿이 표 밖이거나 좌표가 범위 밖이면 False — 캐럿은 움직이지 않는다
+        (실측: 프로브 게이트 G3). 경계 검사를 겸한다.
+        """
+        return self._raw.MoveToCell(row, col, select)
+
+    # --- 셀렉션 텍스트 (InitScan/GetText/ReleaseScan 을 한 곳에 봉인) ---
+    @_wrap_com
+    def get_selected_text(self) -> str:
+        """현재 셀렉션의 텍스트를 얻는다 (문단 경계는 ``\\n``).
+
+        InitScan(셀렉션 범위) → GetText 루프 → ReleaseScan 을 단일 호출에 봉인해
+        스캔 상태 누수를 구조적으로 차단한다. 실측(게이트 G5): state 3(다음
+        문단)의 청크가 ``\\r\\n`` 구분자를 이미 포함하므로 청크를 그대로 잇고
+        마지막에 개행만 정규화한다. 실패 시 ``HwpScanError``.
+        """
+        if not self._raw.InitScan(
+            _SCAN_OPTION_DEFAULT, _SCAN_RANGE_SELECTION, 0, 0, 0, 0
+        ):
+            raise HwpScanError("InitScan 실패")  # 스캔 미개시 — ReleaseScan 불필요
+        parts: list[str] = []
+        try:
+            for _ in range(_SCAN_MAX_CHUNKS):
+                state, chunk = self._raw.GetText()
+                if state in _SCAN_STATES_END:
+                    break
+                if state in (_SCAN_STATE_TEXT, _SCAN_STATE_NEXT_PARA):
+                    parts.append(chunk)
+                else:  # 101/102/컨트롤 진입·탈출 등 — v1 미지원 영역
+                    raise HwpScanError(f"GetText 오류 state={state}")
+            else:
+                raise HwpScanError("GetText 폭주 가드 초과")
+        finally:
+            self._raw.ReleaseScan()
+        return "".join(parts).replace("\r\n", "\n")
+
+    # --- 도메인 슈가 ---
+    def insert_table(
+        self, rows: int, cols: int, *, creation: TableCreation | None = None
+    ) -> Table:
+        """현재 캐럿 위치에 표를 만들고 Table 핸들을 돌려준다 (= Table.create).
+
+        [사후: 캐럿은 새 표의 (0,0) 셀]
+        """
+        from ..domain.table import Table
+
+        return Table.create(self, rows, cols, creation=creation)

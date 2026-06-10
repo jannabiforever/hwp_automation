@@ -19,6 +19,15 @@ class HwpActionError(HwpError):
         super().__init__(f"액션 실행 실패: {action_id!r}")
 
 
+class HwpTableError(HwpError):
+    """표 도메인 전제 위반 — 핸들 무효(표 삭제), 캐럿이 표 밖, 루트 복귀 실패."""
+
+
+class HwpScanError(HwpError):
+    """텍스트 스캔 실패 — InitScan 실패, GetText 오류(101/102)·미지 state
+    (컨트롤 진입·탈출 4/5 포함 — v1 미지원 영역)·폭주 가드."""
+
+
 class HwpComError(HwpError):
     """COM 호출이 ``com_error`` 로 실패했을 때 (HRESULT·메시지 보존)."""
 

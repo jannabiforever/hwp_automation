@@ -2,6 +2,7 @@
 
 from .actions import InsertText, ParameterAction
 from .core.hwp import Hwp
+from .domain.table import Cell, Table
 from .enums import (
     EditMode,
     FieldNumber,
@@ -10,7 +11,13 @@ from .enums import (
     MoveId,
     TextFormat,
 )
-from .errors import HwpActionError, HwpComError, HwpError
+from .errors import (
+    HwpActionError,
+    HwpComError,
+    HwpError,
+    HwpScanError,
+    HwpTableError,
+)
 from .units import (
     HwpUnit,
     hwp_to_inch,
@@ -22,6 +29,7 @@ from .units import (
 )
 
 __all__ = [
+    "Cell",
     "EditMode",
     "FieldNumber",
     "FieldOption",
@@ -30,10 +38,13 @@ __all__ = [
     "HwpActionError",
     "HwpComError",
     "HwpError",
+    "HwpScanError",
+    "HwpTableError",
     "HwpUnit",
     "InsertText",
     "MoveId",
     "ParameterAction",
+    "Table",
     "TextFormat",
     "hwp_to_inch",
     "hwp_to_mm",

@@ -14,6 +14,6 @@ SAMPLE = "안녕하세요, 타입 안전 자동화"
 
 def test_insert_text_roundtrip() -> None:
     with Hwp() as hwp:
-        assert hwp.execute(InsertText(text=SAMPLE))
+        hwp.execute(InsertText(text=SAMPLE))
         text = hwp.get_text()
     assert SAMPLE in text
