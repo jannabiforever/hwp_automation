@@ -35,10 +35,15 @@ uv run python tools/_gen_init.py   # actions/__init__.py 재생성 (빌더 추�
 
 ```
 사용자 코드 (strict 통과)
-  → hwp_automation/core/hwp.py   Hwp 파사드 (싱글톤, 생명주기)
+  → hwp_automation/domain/        도메인 객체 (Table/Cell — cast/Any 0개)
+  → hwp_automation/core/hwp.py   Hwp 파사드 (싱글톤, 생명주기, 예외 변환)
   → hwp_automation/_com.py        Protocol 타입 경계 + cast
   → generated.py / win32com       동적 COM 디스패치 (Any, 파사드 내부에 격리)
 ```
+
+- **`Hwp.execute()`는 실패 시 `HwpActionError`를 던진다** (반환 None). bool이 정보인 흐름(프로브)은 `try_execute()`. COM 오류는 전부 `HwpComError`로 변환.
+- **도메인 객체는 실측 위에서만 설계한다** (부록 G의 Table이 모범: PoC 프로브 → 게이트 → 구현). COM 시퀀스는 표준처럼 보여도 실측 전 신뢰 금지 — "셀 블록+Delete"가 실제로는 셀 내용을 못 지우는 식의 함정이 흔하다.
+- InitScan/GetText/ReleaseScan 스캔 프리미티브는 `Hwp.get_selected_text()` 한 곳에 봉인 — 다른 곳에서 직접 쓰지 말 것 (상태 누수).
 
 ### 액션 빌더 패턴 (actions/)
 

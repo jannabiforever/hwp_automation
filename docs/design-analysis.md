@@ -507,3 +507,51 @@ PoC 후 방향 확정. **`generated.py`는 vendored 참고 카탈로그(어떤 �
 0 errors, ruff clean. 잔여 unverified 49개는 CreateAction MISSING(오라클 한계로 무정보)이라
 round-trip Execute 테스트로만 확정 가능 — 향후 통합 테스트 대상.
 
+
+---
+
+### 부록 G — Table/Cell 도메인 객체 v1 (2026-06-10)
+
+L2 도메인 객체 1차. **실측 → 다관점 설계(3렌즈 + 심판 합성) → 게이트 프로브 → 구현**
+순서로 진행했고, 통합 테스트 10종(T1~T10)이 첫 실행에 전부 통과했다.
+
+**런타임 실측 (tools/_probe_table_result.json, _probe_table_gates_result*.json):**
+
+| 사실 | 실측 결과 | 설계 반영 |
+|------|----------|----------|
+| 셀 주소 | `MoveToCell(r,c)` 0-based, 범위 밖·표 밖이면 False + **캐럿 불이동**(G3) | 경계 검사·중첩 가드·경계 스캔의 공통 전제 |
+| 행/열 수 | `GetRowColCount` 무용(-1/선택 블록 크기) | MoveToCell 경계 스캔 O(r+c); `create()` 는 캐시 선적재로 면제 |
+| 셀 읽기 | saveblock 은 셀 블록에서도 **표 전체 반환**(불능). `InitScan(0, 0x00FF)`+`GetText` 가 정답 | 스캔 4종은 `Hwp.get_selected_text()` 한 곳에 try/finally 봉인 |
+| GetText state | 빈 셀 `[0]`, 단문단 `[2,1]`, 다문단 `[2,3,1]` — **state 3 청크가 `\r\n`+다음 문단을 포함**(G5) | 청크 연결 후 CRLF→LF 정규화 (스펙 의사코드의 수동 `\n` 삽입은 폐기) |
+| 셀 지우기 | **셀 블록+Delete 는 내용을 못 지움**(G1 실패!). `MoveListBegin→MoveSelListEnd→Delete` 채택(G1' — 다문단·빈 셀 재실행 무해) | `clear_cell` 경로 고정 |
+| InsertText 개행 | `"a\nb"` → `"ab"` — **개행 묵살**(G5) | 다문단 쓰기는 ValueError (조용한 데이터 손실 차단) |
+| insert/delete 의미 | side 0=왼쪽/1=오른쪽/2=위/3=아래, type 0=열/1=행 — **마커 판독으로 방향까지 확정**(G2) | 모듈 내부 상수 (공개 API 는 `after: bool`) |
+| 재진입 | 셀의 `(list,0,0)` 을 SetPos 로 복귀 가능. 단 **죽은 anchor 에도 SetPos 가 True 반환** 후 루트 낙하(G4) | `_focus` 2단 검증 — SetPos 반환값 불신, MoveToCell False 가 무효 핸들 검출 |
+| 표 탈출 | `run("Close")` → 루트 (list 0) | `exit()` 3분기 (이 표 안→Close+검증 / 루트→no-op / 다른 표→원위치) |
+
+**채택 API** (`domain/table.py`): `Table.create/at_caret` + `Hwp.insert_table` 슈가,
+`shape`(캐시)/`refresh_shape`, `table[r,c]`(음수 인덱스)·`iter_rows`·`read_rows`/`write_rows`,
+`insert_rows/cols(after=)`·`delete_row/col`, `exit()`/`with`, 셀 연산은 Table 공개 메서드
+(`read_cell` 등)로 두고 `Cell` 은 좌표 커링 뷰. 도메인 모듈 cast/Any **0개**.
+
+**execute 승격**: `Hwp.execute()` 는 Execute False 시 `HwpActionError` (3렌즈 만장일치 —
+기존 호출부 전수가 assert-on-False 였음이 실증 근거). bool 이 정보인 흐름은 `try_execute()`.
+
+**구현 중 잡힌 함정**: frozen dataclass 의 `__setattr__` 가 property setter 까지 차단 →
+`cell.text = ...` 가 런타임 FrozenInstanceError. basedpyright strict 가 사전 검출 —
+`__slots__` + 읽기 전용 프로퍼티로 전환.
+
+**v1 의도적 제외**: 셀 병합/분할(격자 전제 붕괴 — `apply_at` 탈출구), 중첩 표, 본문 외
+위치(머리말 등), 다문단 쓰기, 서식 도메인 API, 캐럿 자동 복원, 표 삭제/열거.
+
+**리뷰 라운드 (3차원 발견 → 적대적 검증)**: 12건 확정 → 전부 수정. 주요: ① `create()`
+중첩 가드의 캐럿 복원이 사문(저장을 이동 *후*에 수행) → 프로브 전 저장으로 교정,
+② `exit()` 의 자기 표 판정이 anchor 전체 튜플 일치에 의존(같은 셀 offset 미실측 +
+외부 편집 드리프트에 취약) → 양쪽을 (0,0) 으로 수렴시킨 **list id 비교**로 교체,
+`_measure()` 가 anchor 도 재취득(= `refresh_shape()` 가 드리프트까지 치유),
+③ 공개 셀 연산 5종이 `_normalize` 우회(음수 좌표가 COM 직행) → 전부 정규화 경유.
+테스트 보강: 가드 캐럿 보존·무변이 단언·음수/범위 밖 공개 연산.
+
+**잔존 리스크**: list id 재사용 시 stale 핸들 오명중(검출 불가 — 문서화), 외부 편집으로
+표가 커진 경우 캐시 미반영(`refresh_shape()` 계약 — anchor 드리프트는 함께 치유됨),
+중첩 표에서 `at_caret` 거동 미정의.
