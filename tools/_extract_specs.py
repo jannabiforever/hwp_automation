@@ -82,6 +82,8 @@ for mod, mem in modules:
     names.append(mod)
 
 print(json.dumps(names))  # stdout: Workflow args 용 모듈명 배열
-print(f"\n모듈 {len(modules)}개, 셋 {sum(len(m) for _, m in modules)}개", file=sys.stderr)
+print(
+    f"\n모듈 {len(modules)}개, 셋 {sum(len(m) for _, m in modules)}개", file=sys.stderr
+)
 for mod, mem in modules:
     print(f"  {mod:14} {len(mem):3}개", file=sys.stderr)

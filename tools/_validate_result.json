@@ -1,0 +1,1049 @@
+{
+  "ok": [
+    "AICommand",
+    "AddHanjaWord",
+    "ChangeRome",
+    "CharShape",
+    "CompatibleDocument",
+    "ConvertCase",
+    "ConvertJianFan",
+    "ConvertToHangul",
+    "DeleteCtrls",
+    "DeletePage",
+    "DocumentInfo",
+    "FileOpen",
+    "FileSaveAs",
+    "FileSecurity",
+    "FileSetSecurity",
+    "FormObjHanjaBusu",
+    "FormObjHanjaMean",
+    "FormObjInputCodeTable",
+    "FormObjInputHanja",
+    "FormObjInputIdiom",
+    "FtpUpload",
+    "HeaderFooter",
+    "Idiom",
+    "IndexMark",
+    "InputDateStyle",
+    "InputHanja",
+    "InputHanjaBusu",
+    "InputHanjaMean",
+    "InsertFieldTemplate",
+    "InsertFile",
+    "InsertText",
+    "LinkDocument",
+    "MailMergeGenerate",
+    "MakeContents",
+    "MasterPage",
+    "MemoShape",
+    "MetaTag",
+    "PageHiding",
+    "PageNumPos",
+    "PictureChange",
+    "Preference",
+    "Presentation",
+    "PresentationRange",
+    "Print",
+    "PrintToImage",
+    "SaveFootnote",
+    "ShapeCopyPaste",
+    "ShapeObjComment",
+    "ShapeObjSaveAsPicture",
+    "SpellingCheck",
+    "Style",
+    "StyleDelete",
+    "StyleTemplate",
+    "TableDrawPen",
+    "TableSplitCell",
+    "TableSwap",
+    "TableTemplate",
+    "VersionInfo",
+    "VfsAuthentication"
+  ],
+  "fail": [
+    {
+      "builder": "ActionCmdStatus",
+      "action_id": "ActionCmdStatus",
+      "set": "HActionCmdStatus",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ActionCrossRef",
+      "action_id": "ActionCrossRef",
+      "set": "HActionCrossRef",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "AppState",
+      "action_id": "AppState",
+      "set": "HAppState",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "AutoFill",
+      "action_id": "AutoFill",
+      "set": "HAutoFill",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "AutoNum",
+      "action_id": "AutoNum",
+      "set": "HAutoNum",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "Bibliography",
+      "action_id": "Bibliography",
+      "set": "HBibliography",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "BibliographyAll",
+      "action_id": "BibliographyAll",
+      "set": "HBibliographyAll",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "BibliographyName",
+      "action_id": "BibliographyName",
+      "set": "HBibliographyName",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "BookMark",
+      "action_id": "BookMark",
+      "set": "HBookMark",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "BorderFill",
+      "action_id": "BorderFill",
+      "set": "HBorderFill",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "BorderFillExt",
+      "action_id": "BorderFillExt",
+      "set": "HBorderFillExt",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "BrailleConvert",
+      "action_id": "BrailleConvert",
+      "set": "HBrailleConvert",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "BulletShape",
+      "action_id": "BulletShape",
+      "set": "HBulletShape",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "CCLMark",
+      "action_id": "CCLMark",
+      "set": "HCCLMark",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "Caption",
+      "action_id": "Caption",
+      "set": "HCaption",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "CaptureEnd",
+      "action_id": "CaptureEnd",
+      "set": "HCaptureEnd",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "Cell",
+      "action_id": "Cell",
+      "set": "HCell",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "CellBorderFill",
+      "action_id": "CellBorderFill",
+      "set": "HCellBorderFill",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "CellRangeRowCol",
+      "action_id": "CellRangeRowCol",
+      "set": "HCellRangeRowCol",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "CertDRM",
+      "action_id": "CertDRM",
+      "set": "HCertDRM",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ChCompose",
+      "action_id": "ChCompose",
+      "set": "HChCompose",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ChComposeShapes",
+      "action_id": "ChComposeShapes",
+      "set": "HChComposeShapes",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ChangeRomeUser",
+      "action_id": "ChangeRomeUser",
+      "set": "HChangeRomeUser",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ChartObjShape",
+      "action_id": "ChartObjShape",
+      "set": "HChartObjShape",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "CodeTable",
+      "action_id": "CodeTable",
+      "set": "HCodeTable",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ColDef",
+      "action_id": "ColDef",
+      "set": "HColDef",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "CommPermission",
+      "action_id": "CommPermission",
+      "set": "HCommPermission",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ConvertFullHalf",
+      "action_id": "ConvertFullHalf",
+      "set": "HConvertFullHalf",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ConvertHiraToGata",
+      "action_id": "ConvertHiraToGata",
+      "set": "HConvertHiraToGata",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "CtrlData",
+      "action_id": "CtrlData",
+      "set": "HCtrlData",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DocDRM",
+      "action_id": "DocDRM",
+      "set": "HDocDRM",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DocData",
+      "action_id": "DocData",
+      "set": "HDocData",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DocFilters",
+      "action_id": "DocFilters",
+      "set": "HDocFilters",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DocFindInfo",
+      "action_id": "DocFindInfo",
+      "set": "HDocFindInfo",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DocumentFilterDialog",
+      "action_id": "DocumentFilterDialog",
+      "set": "HDocumentFilterDialog",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawArcType",
+      "action_id": "DrawArcType",
+      "set": "HDrawArcType",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawConnectLine",
+      "action_id": "DrawConnectLine",
+      "set": "HDrawConnectLine",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawCoordInfo",
+      "action_id": "DrawCoordInfo",
+      "set": "HDrawCoordInfo",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawCtrlHyperlink",
+      "action_id": "DrawCtrlHyperlink",
+      "set": "HDrawCtrlHyperlink",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawEditDetail",
+      "action_id": "DrawEditDetail",
+      "set": "HDrawEditDetail",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawFillAttr",
+      "action_id": "DrawFillAttr",
+      "set": "HDrawFillAttr",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawImageAttr",
+      "action_id": "DrawImageAttr",
+      "set": "HDrawImageAttr",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawImageScissoring",
+      "action_id": "DrawImageScissoring",
+      "set": "HDrawImageScissoring",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawLayOut",
+      "action_id": "DrawLayOut",
+      "set": "HDrawLayOut",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawLineAttr",
+      "action_id": "DrawLineAttr",
+      "set": "HDrawLineAttr",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawObjTemplateSave",
+      "action_id": "DrawObjTemplateSave",
+      "set": "HDrawObjTemplateSave",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawRectType",
+      "action_id": "DrawRectType",
+      "set": "HDrawRectType",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawResize",
+      "action_id": "DrawResize",
+      "set": "HDrawResize",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawRotate",
+      "action_id": "DrawRotate",
+      "set": "HDrawRotate",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawScAction",
+      "action_id": "DrawScAction",
+      "set": "HDrawScAction",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawShadow",
+      "action_id": "DrawShadow",
+      "set": "HDrawShadow",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawShear",
+      "action_id": "DrawShear",
+      "set": "HDrawShear",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawSoEquationOption",
+      "action_id": "DrawSoEquationOption",
+      "set": "HDrawSoEquationOption",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawSoMouseOption",
+      "action_id": "DrawSoMouseOption",
+      "set": "HDrawSoMouseOption",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawTextBox",
+      "action_id": "DrawTextBox",
+      "set": "HDrawTextBox",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawTextart",
+      "action_id": "DrawTextart",
+      "set": "HDrawTextart",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DrawVideoAttr",
+      "action_id": "DrawVideoAttr",
+      "set": "HDrawVideoAttr",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "DropCap",
+      "action_id": "DropCap",
+      "set": "HDropCap",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "Dutmal",
+      "action_id": "Dutmal",
+      "set": "HDutmal",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "EPost",
+      "action_id": "EPost",
+      "set": "HEPost",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "EngineProperties",
+      "action_id": "EngineProperties",
+      "set": "HEngineProperties",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "EqEdit",
+      "action_id": "EqEdit",
+      "set": "HEqEdit",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ExchangeFootnoteEndNote",
+      "action_id": "ExchangeFootnoteEndNote",
+      "set": "HExchangeFootnoteEndNote",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FieldCtrl",
+      "action_id": "FieldCtrl",
+      "set": "HFieldCtrl",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FileConvert",
+      "action_id": "FileConvert",
+      "set": "HFileConvert",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FileInfo",
+      "action_id": "FileInfo",
+      "set": "HFileInfo",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FileOpenSave",
+      "action_id": "FileOpenSave",
+      "set": "HFileOpenSave",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FileSaveBlock",
+      "action_id": "FileSaveBlock",
+      "set": "HFileSaveBlock",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FileSaveDaisy",
+      "action_id": "FileSaveDaisy",
+      "set": "HFileSaveDaisy",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FileSendMail",
+      "action_id": "FileSendMail",
+      "set": "HFileSendMail",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FileXMLSchema",
+      "action_id": "FileXMLSchema",
+      "set": "HFileXMLSchema",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FindImagePath",
+      "action_id": "FindImagePath",
+      "set": "HFindImagePath",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FindReplace",
+      "action_id": "FindReplace",
+      "set": "HFindReplace",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FlashProperties",
+      "action_id": "FlashProperties",
+      "set": "HFlashProperties",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FootnoteShape",
+      "action_id": "FootnoteShape",
+      "set": "HFootnoteShape",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FormButtonAttr",
+      "action_id": "FormButtonAttr",
+      "set": "HFormButtonAttr",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FormCharshapeattr",
+      "action_id": "FormCharshapeattr",
+      "set": "HFormCharshapeattr",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FormComboboxAttr",
+      "action_id": "FormComboboxAttr",
+      "set": "HFormComboboxAttr",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FormCommonAttr",
+      "action_id": "FormCommonAttr",
+      "set": "HFormCommonAttr",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FormEditAttr",
+      "action_id": "FormEditAttr",
+      "set": "HFormEditAttr",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FormGeneral",
+      "action_id": "FormGeneral",
+      "set": "HFormGeneral",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FormListBoxAttr",
+      "action_id": "FormListBoxAttr",
+      "set": "HFormListBoxAttr",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FormObjectAttr",
+      "action_id": "FormObjectAttr",
+      "set": "HFormObjectAttr",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FormScrollbarAttr",
+      "action_id": "FormScrollbarAttr",
+      "set": "HFormScrollbarAttr",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FrequentComponent",
+      "action_id": "FrequentComponent",
+      "set": "HFrequentComponent",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "FrequentComponentData",
+      "action_id": "FrequentComponentData",
+      "set": "HFrequentComponentData",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "GetText",
+      "action_id": "GetText",
+      "set": "HGetText",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "GotoE",
+      "action_id": "GotoE",
+      "set": "HGotoE",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "GridInfo",
+      "action_id": "GridInfo",
+      "set": "HGridInfo",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "HncMessageBox",
+      "action_id": "HncMessageBox",
+      "set": "HHncMessageBox",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "HtmlPlusExport",
+      "action_id": "HtmlPlusExport",
+      "set": "HHtmlPlusExport",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "HyperLink",
+      "action_id": "HyperLink",
+      "set": "HHyperLink",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "HyperlinkJump",
+      "action_id": "HyperlinkJump",
+      "set": "HHyperlinkJump",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ImportCellData",
+      "action_id": "ImportCellData",
+      "set": "HImportCellData",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ImportCellData_SelectedData",
+      "action_id": "ImportCellData_SelectedData",
+      "set": "HImportCellData_SelectedData",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "Internet",
+      "action_id": "Internet",
+      "set": "HInternet",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "KeyIndicator",
+      "action_id": "KeyIndicator",
+      "set": "HKeyIndicator",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "KeyMacro",
+      "action_id": "KeyMacro",
+      "set": "HKeyMacro",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "Label",
+      "action_id": "Label",
+      "set": "HLabel",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ListParaPos",
+      "action_id": "ListParaPos",
+      "set": "HListParaPos",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ListProperties",
+      "action_id": "ListProperties",
+      "set": "HListProperties",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "LoadUserInfoFile",
+      "action_id": "LoadUserInfoFile",
+      "set": "HLoadUserInfoFile",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "LunarToSolar",
+      "action_id": "LunarToSolar",
+      "set": "HLunarToSolar",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "MarkpenShape",
+      "action_id": "MarkpenShape",
+      "set": "HMarkpenShape",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "MessageSet",
+      "action_id": "MessageSet",
+      "set": "HMessageSet",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "MetaData",
+      "action_id": "MetaData",
+      "set": "HMetaData",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "MetaTagDelete",
+      "action_id": "MetaTagDelete",
+      "set": "HMetaTagDelete",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "MousePos",
+      "action_id": "MousePos",
+      "set": "HMousePos",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "MovieProperties",
+      "action_id": "MovieProperties",
+      "set": "HMovieProperties",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "NumberingShape",
+      "action_id": "NumberingShape",
+      "set": "HNumberingShape",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "OleCreation",
+      "action_id": "OleCreation",
+      "set": "HOleCreation",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "PageBorderFill",
+      "action_id": "PageBorderFill",
+      "set": "HPageBorderFill",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "PageDef",
+      "action_id": "PageDef",
+      "set": "HPageDef",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "PageNumCtrl",
+      "action_id": "PageNumCtrl",
+      "set": "HPageNumCtrl",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ParaShape",
+      "action_id": "ParaShape",
+      "set": "HParaShape",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "Password",
+      "action_id": "Password",
+      "set": "HPassword",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "PasteHtml",
+      "action_id": "PasteHtml",
+      "set": "HPasteHtml",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "PluginCreation",
+      "action_id": "PluginCreation",
+      "set": "HPluginCreation",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "PrintWatermark",
+      "action_id": "PrintWatermark",
+      "set": "HPrintWatermark",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "PrivateInfoSecurity",
+      "action_id": "PrivateInfoSecurity",
+      "set": "HPrivateInfoSecurity",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "PronounceInfo",
+      "action_id": "PronounceInfo",
+      "set": "HPronounceInfo",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "QCorrect",
+      "action_id": "QCorrect",
+      "set": "HQCorrect",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "RWPassword",
+      "action_id": "RWPassword",
+      "set": "HRWPassword",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "RangeTagShape",
+      "action_id": "RangeTagShape",
+      "set": "HRangeTagShape",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "RevisionDef",
+      "action_id": "RevisionDef",
+      "set": "HRevisionDef",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "SaveAsImage",
+      "action_id": "SaveAsImage",
+      "set": "HSaveAsImage",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "SaveUserInfoFile",
+      "action_id": "SaveUserInfoFile",
+      "set": "HSaveUserInfoFile",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ScriptMacro",
+      "action_id": "ScriptMacro",
+      "set": "HScriptMacro",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ScrollPosInfo",
+      "action_id": "ScrollPosInfo",
+      "set": "HScrollPosInfo",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "SearchAddress",
+      "action_id": "SearchAddress",
+      "set": "HSearchAddress",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "SearchForeign",
+      "action_id": "SearchForeign",
+      "set": "HSearchForeign",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "SecDef",
+      "action_id": "SecDef",
+      "set": "HSecDef",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "SectionApply",
+      "action_id": "SectionApply",
+      "set": "HSectionApply",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "SectionMasterPage",
+      "action_id": "SectionMasterPage",
+      "set": "HSectionMasterPage",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "SelectionOpt",
+      "action_id": "SelectionOpt",
+      "set": "HSelectionOpt",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ShapeGuideLine",
+      "action_id": "ShapeGuideLine",
+      "set": "HShapeGuideLine",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ShapeObject",
+      "action_id": "ShapeObject",
+      "set": "HShapeObject",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ShapeObjectCopyPaste",
+      "action_id": "ShapeObjectCopyPaste",
+      "set": "HShapeObjectCopyPaste",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "SolarToLunar",
+      "action_id": "SolarToLunar",
+      "set": "HSolarToLunar",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "Sort",
+      "action_id": "Sort",
+      "set": "HSort",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "StyleItem",
+      "action_id": "StyleItem",
+      "set": "HStyleItem",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "Sum",
+      "action_id": "Sum",
+      "set": "HSum",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "SummaryInfo",
+      "action_id": "SummaryInfo",
+      "set": "HSummaryInfo",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "TabDef",
+      "action_id": "TabDef",
+      "set": "HTabDef",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "Table",
+      "action_id": "Table",
+      "set": "HTable",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "TableBorderFill",
+      "action_id": "TableBorderFill",
+      "set": "HTableBorderFill",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "TableChartInfo",
+      "action_id": "TableChartInfo",
+      "set": "HTableChartInfo",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "TableCreation",
+      "action_id": "TableCreation",
+      "set": "HTableCreation",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "TableDeleteLine",
+      "action_id": "TableDeleteLine",
+      "set": "HTableDeleteLine",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "TableInsertLine",
+      "action_id": "TableInsertLine",
+      "set": "HTableInsertLine",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "TableStrToTbl",
+      "action_id": "TableStrToTbl",
+      "set": "HTableStrToTbl",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "TableTblToStr",
+      "action_id": "TableTblToStr",
+      "set": "HTableTblToStr",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "Table_AdjustSize",
+      "action_id": "Table_AdjustSize",
+      "set": "HTable_AdjustSize",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "TextCtrl",
+      "action_id": "TextCtrl",
+      "set": "HTextCtrl",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "TextVertical",
+      "action_id": "TextVertical",
+      "set": "HTextVertical",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "TrackChange",
+      "action_id": "TrackChange",
+      "set": "HTrackChange",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "TransTranslate",
+      "action_id": "TransTranslate",
+      "set": "HTransTranslate",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "UserQCommandFile",
+      "action_id": "UserQCommandFile",
+      "set": "HUserQCommandFile",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ViewColorTheme",
+      "action_id": "ViewColorTheme",
+      "set": "HViewColorTheme",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ViewProperties",
+      "action_id": "ViewProperties",
+      "set": "HViewProperties",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "ViewStatus",
+      "action_id": "ViewStatus",
+      "set": "HViewStatus",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "XMLOpenSave",
+      "action_id": "XMLOpenSave",
+      "set": "HXMLOpenSave",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "XMLSchema",
+      "action_id": "XMLSchema",
+      "set": "HXMLSchema",
+      "why": "GetDefault=False"
+    },
+    {
+      "builder": "XSecurity",
+      "action_id": "XSecurity",
+      "set": "HXSecurity",
+      "why": "GetDefault=False"
+    }
+  ]
+}

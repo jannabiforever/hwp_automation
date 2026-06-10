@@ -34,8 +34,12 @@ single = {k: v for k, v in groups.items() if len(v) == 1}
 for k in sorted(big, key=lambda k: -len(big[k])):
     members = big[k]
     fcount = sum(len(put_fields(m)) for m in members)
-    print(f"  H{k:18} {len(members):3}개 / {fcount:4} 필드  {members[:4]}{'...' if len(members) > 4 else ''}")
-print(f"\n  단독(셋 1개) prefix: {len(single)}개 → {sorted('H'+k for k in single)[:12]}...")
+    print(
+        f"  H{k:18} {len(members):3}개 / {fcount:4} 필드  {members[:4]}{'...' if len(members) > 4 else ''}"
+    )
+print(
+    f"\n  단독(셋 1개) prefix: {len(single)}개 → {sorted('H' + k for k in single)[:12]}..."
+)
 
 fc = sorted(len(put_fields(n)) for n in sets)
 print(f"\n필드 수 분포: min={fc[0]} median={fc[len(fc) // 2]} max={fc[-1]}")

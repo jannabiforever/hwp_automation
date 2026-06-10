@@ -7,6 +7,8 @@ type(obj).__name__ 이 dispatch 그래프의 ground truth가 된다.
 주의: 실제 HWP 프로세스를 띄웠다가 종료한다.
 """
 
+import contextlib
+
 import pythoncom
 import win32com.client as win32
 
@@ -43,7 +45,7 @@ def typename(obj: object) -> str | None:
 def safe_attr(obj: object, name: str) -> str | None:
     try:
         return typename(getattr(obj, name))
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         return f"ERR:{type(e).__name__}"
 
 
@@ -53,11 +55,11 @@ def main() -> None:
     try:
         try:
             hwp.RegisterModule("FilePathCheckDLL", "FilePathCheckerModule")
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             print(f"(RegisterModule warn: {e})")
         try:
             hwp.XHwpWindows.Item(0).Visible = False
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             print(f"(visible warn: {e})")
 
         print(f"root: {typename(hwp)}\n")
@@ -86,10 +88,8 @@ def main() -> None:
         for n, a in diffs:
             print(f"    DIFF {n:24} -> {a}")
     finally:
-        try:
+        with contextlib.suppress(Exception):
             hwp.Quit()
-        except Exception:  # noqa: BLE001
-            pass
         pythoncom.CoUninitialize()
 
 

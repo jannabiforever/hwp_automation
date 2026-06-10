@@ -1,0 +1,1360 @@
+{
+  "ACreateSchema": {
+    "expected_set": "XMLSchema",
+    "exists": true,
+    "set_id": "XMLSchema",
+    "match": true
+  },
+  "AICommand": {
+    "expected_set": "AICommand",
+    "exists": true,
+    "set_id": "AICommand",
+    "match": true
+  },
+  "ALoadUserInfoFile": {
+    "expected_set": "LoadUserInfoFile",
+    "exists": true,
+    "set_id": "LoadUserInfoFile",
+    "match": true
+  },
+  "AOpenXMLDoc": {
+    "expected_set": "XMLOpenSave",
+    "exists": true,
+    "set_id": "XMLOpenSave",
+    "match": true
+  },
+  "AQcommandMerge": {
+    "expected_set": "UserQCommandFile",
+    "exists": true,
+    "set_id": "UserQCommandFile",
+    "match": true
+  },
+  "ASaveXMLDoc": {
+    "expected_set": "XMLOpenSave",
+    "exists": true,
+    "set_id": "XMLOpenSave",
+    "match": true
+  },
+  "ActionCmdStatus": {
+    "expected_set": "ActionCmdStatus",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "AddHanjaWord": {
+    "expected_set": "AddHanjaWord",
+    "exists": true,
+    "set_id": "AddHanjaWord",
+    "match": true
+  },
+  "AllReplace": {
+    "expected_set": "FindReplace",
+    "exists": true,
+    "set_id": "FindReplace",
+    "match": true
+  },
+  "AutoFill": {
+    "expected_set": "AutoFill",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "Average": {
+    "expected_set": "Sum",
+    "exists": true,
+    "set_id": "Sum",
+    "match": true
+  },
+  "BackwardFind": {
+    "expected_set": "FindReplace",
+    "exists": true,
+    "set_id": "FindReplace",
+    "match": true
+  },
+  "Bibliography": {
+    "expected_set": "Bibliography",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "BibliographyAll": {
+    "expected_set": "BibliographyAll",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "BibliographyName": {
+    "expected_set": "BibliographyName",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "Bookmark": {
+    "expected_set": "BookMark",
+    "exists": true,
+    "set_id": "BookMark",
+    "match": true
+  },
+  "BrailleConvert": {
+    "expected_set": "BrailleConvert",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "CCLMark": {
+    "expected_set": "CCLMark",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "CellBorder": {
+    "expected_set": "CellBorderFill",
+    "exists": true,
+    "set_id": "CellBorderFill",
+    "match": true
+  },
+  "CellBorderFill": {
+    "expected_set": "CellBorderFill",
+    "exists": true,
+    "set_id": "CellBorderFill",
+    "match": true
+  },
+  "CellFill": {
+    "expected_set": "CellBorderFill",
+    "exists": true,
+    "set_id": "CellBorderFill",
+    "match": true
+  },
+  "CellRangeRowCol": {
+    "expected_set": "CellRangeRowCol",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "CellZoneBorder": {
+    "expected_set": "CellBorderFill",
+    "exists": true,
+    "set_id": "CellBorderFill",
+    "match": true
+  },
+  "CellZoneBorderFill": {
+    "expected_set": "CellBorderFill",
+    "exists": true,
+    "set_id": "CellBorderFill",
+    "match": true
+  },
+  "CellZoneFill": {
+    "expected_set": "CellBorderFill",
+    "exists": true,
+    "set_id": "CellBorderFill",
+    "match": true
+  },
+  "CertDRM": {
+    "expected_set": "CertDRM",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "ChComposeShapes": {
+    "expected_set": "ChComposeShapes",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "ChangeRome": {
+    "expected_set": "ChangeRome",
+    "exists": true,
+    "set_id": "ChangeRome",
+    "match": true
+  },
+  "ChangeRome User": {
+    "expected_set": "ChangeRomeUser",
+    "exists": true,
+    "set_id": "ChangeRomeUser",
+    "match": true
+  },
+  "ChangeRome User String": {
+    "expected_set": "ChangeRomeUser",
+    "exists": true,
+    "set_id": "ChangeRomeUser",
+    "match": true
+  },
+  "CharShape": {
+    "expected_set": "CharShape",
+    "exists": true,
+    "set_id": "CharShape",
+    "match": true
+  },
+  "ChartObjShape": {
+    "expected_set": "ChartObjShape",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "CodeTable": {
+    "expected_set": "CodeTable",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "CommPermission": {
+    "expected_set": "CommPermission",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "CompatibleDocument": {
+    "expected_set": "CompatibleDocument",
+    "exists": true,
+    "set_id": "CompatibleDocument",
+    "match": true
+  },
+  "ComposeChars": {
+    "expected_set": "ChCompose",
+    "exists": true,
+    "set_id": "ChCompose",
+    "match": true
+  },
+  "ConvertCase": {
+    "expected_set": "ConvertCase",
+    "exists": true,
+    "set_id": "ConvertCase",
+    "match": true
+  },
+  "ConvertFullHalfWidth": {
+    "expected_set": "ConvertFullHalf",
+    "exists": true,
+    "set_id": "ConvertFullHalf",
+    "match": true
+  },
+  "ConvertHiraGata": {
+    "expected_set": "ConvertHiraToGata",
+    "exists": true,
+    "set_id": "ConvertHiraToGata",
+    "match": true
+  },
+  "ConvertJianFan": {
+    "expected_set": "ConvertJianFan",
+    "exists": true,
+    "set_id": "ConvertJianFan",
+    "match": true
+  },
+  "ConvertToHangul": {
+    "expected_set": "ConvertToHangul",
+    "exists": true,
+    "set_id": "ConvertToHangul",
+    "match": true
+  },
+  "Copy": {
+    "expected_set": "SelectionOpt",
+    "exists": true,
+    "set_id": "SelectionOpt",
+    "match": true
+  },
+  "Cut": {
+    "expected_set": "SelectionOpt",
+    "exists": true,
+    "set_id": "SelectionOpt",
+    "match": true
+  },
+  "DeleteCtrls": {
+    "expected_set": "DeleteCtrls",
+    "exists": true,
+    "set_id": "DeleteCtrls",
+    "match": true
+  },
+  "DeletePage": {
+    "expected_set": "DeletePage",
+    "exists": true,
+    "set_id": "DeletePage",
+    "match": true
+  },
+  "DocDRM": {
+    "expected_set": "DocDRM",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "DocData": {
+    "expected_set": "DocData",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "DocFindEnd": {
+    "expected_set": "FindReplace",
+    "exists": true,
+    "set_id": "FindReplace",
+    "match": true
+  },
+  "DocFindInit": {
+    "expected_set": "FindReplace",
+    "exists": true,
+    "set_id": "FindReplace",
+    "match": true
+  },
+  "DocFindNext": {
+    "expected_set": "DocFindInfo",
+    "exists": true,
+    "set_id": "DocFindInfo",
+    "match": true
+  },
+  "DocSummaryInfo": {
+    "expected_set": "SummaryInfo",
+    "exists": true,
+    "set_id": "SummaryInfo",
+    "match": true
+  },
+  "DocumentInfo": {
+    "expected_set": "DocumentInfo",
+    "exists": true,
+    "set_id": "DocumentInfo",
+    "match": true
+  },
+  "DrawObjCreatorEllipse": {
+    "expected_set": "ShapeObject",
+    "exists": true,
+    "set_id": "ShapeObject",
+    "match": true
+  },
+  "DrawObjCreatorLine": {
+    "expected_set": "ShapeObject",
+    "exists": true,
+    "set_id": "ShapeObject",
+    "match": true
+  },
+  "DrawObjCreatorRectangle": {
+    "expected_set": "ShapeObject",
+    "exists": true,
+    "set_id": "ShapeObject",
+    "match": true
+  },
+  "DropCap": {
+    "expected_set": "DropCap",
+    "exists": true,
+    "set_id": "DropCap",
+    "match": true
+  },
+  "DutmalChars": {
+    "expected_set": "Dutmal",
+    "exists": true,
+    "set_id": "Dutmal",
+    "match": true
+  },
+  "EPost": {
+    "expected_set": "EPost",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "EquationCreate": {
+    "expected_set": "EqEdit",
+    "exists": true,
+    "set_id": "EqEdit",
+    "match": true
+  },
+  "EquationModify": {
+    "expected_set": "EqEdit",
+    "exists": true,
+    "set_id": "EqEdit",
+    "match": true
+  },
+  "EquationPropertyDialog": {
+    "expected_set": "ShapeObject",
+    "exists": true,
+    "set_id": "ShapeObject",
+    "match": true
+  },
+  "Erase": {
+    "expected_set": "SelectionOpt",
+    "exists": true,
+    "set_id": "SelectionOpt",
+    "match": true
+  },
+  "ExchangeFootnoteEndnote": {
+    "expected_set": "ExchangeFootnoteEndNote",
+    "exists": true,
+    "set_id": "ExchangeFootnoteEndNote",
+    "match": true
+  },
+  "ExecReplace": {
+    "expected_set": "FindReplace",
+    "exists": true,
+    "set_id": "FindReplace",
+    "match": true
+  },
+  "FileConvert": {
+    "expected_set": "FileConvert",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "FileOpen": {
+    "expected_set": "FileOpen",
+    "exists": true,
+    "set_id": "FileOpenSave",
+    "match": false
+  },
+  "FileOpenMRU": {
+    "expected_set": "FileOpenSave",
+    "exists": true,
+    "set_id": "FileOpenSave",
+    "match": true
+  },
+  "FilePassword": {
+    "expected_set": "Password",
+    "exists": true,
+    "set_id": "Password",
+    "match": true
+  },
+  "FileSave": {
+    "expected_set": "FileOpenSave",
+    "exists": true,
+    "set_id": "FileOpenSave",
+    "match": true
+  },
+  "FileSaveAs": {
+    "expected_set": "FileSaveAs",
+    "exists": true,
+    "set_id": "FileOpenSave",
+    "match": false
+  },
+  "FileSaveAsHwp97": {
+    "expected_set": "FileOpenSave",
+    "exists": true,
+    "set_id": "FileOpenSave",
+    "match": true
+  },
+  "FileSaveDaisy": {
+    "expected_set": "FileSaveDaisy",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "FileSecurity": {
+    "expected_set": "FileSecurity",
+    "exists": true,
+    "set_id": "FileSecurity",
+    "match": true
+  },
+  "FileSetSecurity": {
+    "expected_set": "FileSetSecurity",
+    "exists": true,
+    "set_id": "FileSetSecurity",
+    "match": true
+  },
+  "FileXMLSchema": {
+    "expected_set": "FileXMLSchema",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "FindDlg": {
+    "expected_set": "FindReplace",
+    "exists": true,
+    "set_id": "FindReplace",
+    "match": true
+  },
+  "FindImagePath": {
+    "expected_set": "FindImagePath",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "FootnoteOption": {
+    "expected_set": "SecDef",
+    "exists": true,
+    "set_id": "SecDef",
+    "match": true
+  },
+  "FormObjHanjaBusu": {
+    "expected_set": "FormObjHanjaBusu",
+    "exists": true,
+    "set_id": "FormObjHanjaBusu",
+    "match": true
+  },
+  "FormObjHanjaMean": {
+    "expected_set": "FormObjHanjaMean",
+    "exists": true,
+    "set_id": "FormObjHanjaMean",
+    "match": true
+  },
+  "FormObjInputCodeTable": {
+    "expected_set": "FormObjInputCodeTable",
+    "exists": true,
+    "set_id": "CodeTable",
+    "match": false
+  },
+  "FormObjInputHanja": {
+    "expected_set": "FormObjInputHanja",
+    "exists": true,
+    "set_id": "FormObjInputHanja",
+    "match": true
+  },
+  "FormObjInputIdiom": {
+    "expected_set": "FormObjInputIdiom",
+    "exists": true,
+    "set_id": "FormObjInputIdiom",
+    "match": true
+  },
+  "FormObjectPropertyDialog": {
+    "expected_set": "ShapeObject",
+    "exists": true,
+    "set_id": "ShapeObject",
+    "match": true
+  },
+  "ForwardFind": {
+    "expected_set": "FindReplace",
+    "exists": true,
+    "set_id": "FindReplace",
+    "match": true
+  },
+  "FrequentComponent": {
+    "expected_set": "FrequentComponent",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "FrequentComponentData": {
+    "expected_set": "FrequentComponentData",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "FtpUpload": {
+    "expected_set": "FtpUpload",
+    "exists": true,
+    "set_id": "FtpUpload",
+    "match": true
+  },
+  "GetDocFilters": {
+    "expected_set": "DocFilters",
+    "exists": true,
+    "set_id": "DocFilters",
+    "match": true
+  },
+  "GetSectionApplyString": {
+    "expected_set": "SectionApply",
+    "exists": true,
+    "set_id": "SectionApply",
+    "match": true
+  },
+  "GetSectionApplyTo": {
+    "expected_set": "SectionApply",
+    "exists": true,
+    "set_id": "SectionApply",
+    "match": true
+  },
+  "Goto": {
+    "expected_set": "GotoE",
+    "exists": true,
+    "set_id": "GotoE",
+    "match": true
+  },
+  "GotoStyle": {
+    "expected_set": "GotoE",
+    "exists": true,
+    "set_id": "GotoE",
+    "match": true
+  },
+  "HeaderFooter": {
+    "expected_set": "HeaderFooter",
+    "exists": true,
+    "set_id": "HeaderFooter",
+    "match": true
+  },
+  "HtmlPlusExport": {
+    "expected_set": "HtmlPlusExport",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "Hyperlink": {
+    "expected_set": "HyperLink",
+    "exists": true,
+    "set_id": "HyperLink",
+    "match": true
+  },
+  "HyperlinkJump": {
+    "expected_set": "HyperlinkJump",
+    "exists": true,
+    "set_id": "HyperlinkJump",
+    "match": true
+  },
+  "Idiom": {
+    "expected_set": "Idiom",
+    "exists": true,
+    "set_id": "Idiom",
+    "match": true
+  },
+  "ImportCellData": {
+    "expected_set": "ImportCellData",
+    "exists": true,
+    "set_id": "ImportCellData",
+    "match": true
+  },
+  "ImportCellData_SelectedData": {
+    "expected_set": "ImportCellData_SelectedData",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "IndexMark": {
+    "expected_set": "IndexMark",
+    "exists": true,
+    "set_id": "IndexMark",
+    "match": true
+  },
+  "InputDateStyle": {
+    "expected_set": "InputDateStyle",
+    "exists": true,
+    "set_id": "InputDateStyle",
+    "match": true
+  },
+  "InputHanja": {
+    "expected_set": "InputHanja",
+    "exists": true,
+    "set_id": "InputHanja",
+    "match": true
+  },
+  "InputHanjaBusu": {
+    "expected_set": "InputHanjaBusu",
+    "exists": true,
+    "set_id": "InputHanjaBusu",
+    "match": true
+  },
+  "InputHanjaMean": {
+    "expected_set": "InputHanjaMean",
+    "exists": true,
+    "set_id": "InputHanjaMean",
+    "match": true
+  },
+  "InsertChart": {
+    "expected_set": "OleCreation",
+    "exists": true,
+    "set_id": "ChartObjShape",
+    "match": false
+  },
+  "InsertCrossReference": {
+    "expected_set": "ActionCrossRef",
+    "exists": true,
+    "set_id": "ActionCrossRef",
+    "match": true
+  },
+  "InsertFieldTemplate": {
+    "expected_set": "InsertFieldTemplate",
+    "exists": true,
+    "set_id": "InsertFieldTemplate",
+    "match": true
+  },
+  "InsertFile": {
+    "expected_set": "InsertFile",
+    "exists": true,
+    "set_id": "InsertFile",
+    "match": true
+  },
+  "InsertFlash": {
+    "expected_set": "OleCreation",
+    "exists": true,
+    "set_id": "OleCreation",
+    "match": true
+  },
+  "InsertHyperlink": {
+    "expected_set": "HyperLink",
+    "exists": true,
+    "set_id": "HyperLink",
+    "match": true
+  },
+  "InsertMoive": {
+    "expected_set": "OleCreation",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "InsertText": {
+    "expected_set": "InsertText",
+    "exists": true,
+    "set_id": "InsertText",
+    "match": true
+  },
+  "InsertVoice": {
+    "expected_set": "OleCreation",
+    "exists": true,
+    "set_id": "OleCreation",
+    "match": true
+  },
+  "Internet": {
+    "expected_set": "Internet",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "LabelTemplate": {
+    "expected_set": "Label",
+    "exists": true,
+    "set_id": "Label",
+    "match": true
+  },
+  "LinkDocument": {
+    "expected_set": "LinkDocument",
+    "exists": true,
+    "set_id": "LinkDocument",
+    "match": true
+  },
+  "LunarToSolar": {
+    "expected_set": "LunarToSolar",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "MacroDefine": {
+    "expected_set": "KeyMacro",
+    "exists": true,
+    "set_id": "KeyMacro",
+    "match": true
+  },
+  "MacroRepeatDlg": {
+    "expected_set": "KeyMacro",
+    "exists": true,
+    "set_id": "ScriptMacro",
+    "match": false
+  },
+  "MailMergeGenerate": {
+    "expected_set": "MailMergeGenerate",
+    "exists": true,
+    "set_id": "MailMergeGenerate",
+    "match": true
+  },
+  "MailMergeInsert": {
+    "expected_set": "FieldCtrl",
+    "exists": true,
+    "set_id": "FieldCtrl",
+    "match": true
+  },
+  "MailMergeModify": {
+    "expected_set": "FieldCtrl",
+    "exists": true,
+    "set_id": "FieldCtrl",
+    "match": true
+  },
+  "MakeContents": {
+    "expected_set": "MakeContents",
+    "exists": true,
+    "set_id": "MakeContents",
+    "match": true
+  },
+  "MarkPenShape": {
+    "expected_set": "MarkpenShape",
+    "exists": true,
+    "set_id": "MarkpenShape",
+    "match": true
+  },
+  "MasterPage": {
+    "expected_set": "MasterPage",
+    "exists": true,
+    "set_id": "MasterPage",
+    "match": true
+  },
+  "MemoShape": {
+    "expected_set": "MemoShape",
+    "exists": true,
+    "set_id": "SecDef",
+    "match": false
+  },
+  "MessageBox": {
+    "expected_set": "HncMessageBox",
+    "exists": true,
+    "set_id": "MessageBox",
+    "match": false
+  },
+  "MetaData": {
+    "expected_set": "MetaData",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "MetaTag": {
+    "expected_set": "MetaTag",
+    "exists": true,
+    "set_id": "MetaTag",
+    "match": true
+  },
+  "MetaTagDelete": {
+    "expected_set": "MetaTagDelete",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "ModifyBookmark": {
+    "expected_set": "BookMark",
+    "exists": true,
+    "set_id": "BookMark",
+    "match": true
+  },
+  "ModifyCrossReference": {
+    "expected_set": "ActionCrossRef",
+    "exists": true,
+    "set_id": "ActionCrossRef",
+    "match": true
+  },
+  "ModifyHyperlink": {
+    "expected_set": "HyperLink",
+    "exists": true,
+    "set_id": "HyperLink",
+    "match": true
+  },
+  "ModifySection": {
+    "expected_set": "SecDef",
+    "exists": true,
+    "set_id": "SecDef",
+    "match": true
+  },
+  "MultiColumn": {
+    "expected_set": "ColDef",
+    "exists": true,
+    "set_id": "ColDef",
+    "match": true
+  },
+  "NewNumber": {
+    "expected_set": "AutoNum",
+    "exists": true,
+    "set_id": "AutoNum",
+    "match": true
+  },
+  "NewNumberModify": {
+    "expected_set": "AutoNum",
+    "exists": true,
+    "set_id": "AutoNum",
+    "match": true
+  },
+  "OleCreateNew": {
+    "expected_set": "OleCreation",
+    "exists": true,
+    "set_id": "OleCreation",
+    "match": true
+  },
+  "OutlineNumber": {
+    "expected_set": "SecDef",
+    "exists": true,
+    "set_id": "SecDef",
+    "match": true
+  },
+  "PageBorder": {
+    "expected_set": "SecDef",
+    "exists": true,
+    "set_id": "SecDef",
+    "match": true
+  },
+  "PageHiding": {
+    "expected_set": "PageHiding",
+    "exists": true,
+    "set_id": "PageHiding",
+    "match": true
+  },
+  "PageNumCtrl": {
+    "expected_set": "PageNumCtrl",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "PageNumPos": {
+    "expected_set": "PageNumPos",
+    "exists": true,
+    "set_id": "PageNumPos",
+    "match": true
+  },
+  "PageSetup": {
+    "expected_set": "SecDef",
+    "exists": true,
+    "set_id": "SecDef",
+    "match": true
+  },
+  "ParaNumberBullet": {
+    "expected_set": "ParaShape",
+    "exists": true,
+    "set_id": "ParaShape",
+    "match": true
+  },
+  "ParagraphShape": {
+    "expected_set": "ParaShape",
+    "exists": true,
+    "set_id": "ParaShape",
+    "match": true
+  },
+  "Paste": {
+    "expected_set": "SelectionOpt",
+    "exists": true,
+    "set_id": "SelectionOpt",
+    "match": true
+  },
+  "PasteHtmlDialog": {
+    "expected_set": "PasteHtml",
+    "exists": true,
+    "set_id": "PasteHtml",
+    "match": true
+  },
+  "PictureChange": {
+    "expected_set": "PictureChange",
+    "exists": true,
+    "set_id": "PictureChange",
+    "match": true
+  },
+  "PictureInsertDialog": {
+    "expected_set": "ShapeObject",
+    "exists": true,
+    "set_id": "ShapeObject",
+    "match": true
+  },
+  "PluginCreation": {
+    "expected_set": "PluginCreation",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "Preference": {
+    "expected_set": "Preference",
+    "exists": true,
+    "set_id": "Preference",
+    "match": true
+  },
+  "Presentation": {
+    "expected_set": "Presentation",
+    "exists": true,
+    "set_id": "Presentation",
+    "match": true
+  },
+  "PresentationRange": {
+    "expected_set": "PresentationRange",
+    "exists": true,
+    "set_id": "Presentation",
+    "match": false
+  },
+  "Print": {
+    "expected_set": "Print",
+    "exists": true,
+    "set_id": "Print",
+    "match": true
+  },
+  "PrintToImage": {
+    "expected_set": "PrintToImage",
+    "exists": true,
+    "set_id": "PrintToImage",
+    "match": true
+  },
+  "PrintWatermark": {
+    "expected_set": "PrintWatermark",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "PrivateInfoSecurity": {
+    "expected_set": "PrivateInfoSecurity",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "PronounceInfo": {
+    "expected_set": "PronounceInfo",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "PutBullet": {
+    "expected_set": "ParaShape",
+    "exists": true,
+    "set_id": "ParaShape",
+    "match": true
+  },
+  "PutParaNumber": {
+    "expected_set": "ParaShape",
+    "exists": true,
+    "set_id": "ParaShape",
+    "match": true
+  },
+  "QuickCommand Run": {
+    "expected_set": "QCorrect",
+    "exists": true,
+    "set_id": "QCorrect",
+    "match": true
+  },
+  "QuickCorrect": {
+    "expected_set": "QCorrect",
+    "exists": true,
+    "set_id": "QCorrect",
+    "match": true
+  },
+  "QuickCorrect Edit": {
+    "expected_set": "QCorrect",
+    "exists": true,
+    "set_id": "QCorrect",
+    "match": true
+  },
+  "QuickCorrect Run": {
+    "expected_set": "QCorrect",
+    "exists": true,
+    "set_id": "QCorrect",
+    "match": true
+  },
+  "QuickCorrect Sound": {
+    "expected_set": "QCorrect",
+    "exists": true,
+    "set_id": "QCorrect",
+    "match": true
+  },
+  "RWPassword": {
+    "expected_set": "RWPassword",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "RangeTagShape": {
+    "expected_set": "RangeTagShape",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "RepeatFind": {
+    "expected_set": "FindReplace",
+    "exists": true,
+    "set_id": "FindReplace",
+    "match": true
+  },
+  "ReplaceDlg": {
+    "expected_set": "FindReplace",
+    "exists": true,
+    "set_id": "FindReplace",
+    "match": true
+  },
+  "RevisionDef": {
+    "expected_set": "RevisionDef",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "SaveAsImage": {
+    "expected_set": "SaveAsImage",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "SaveBlockAction": {
+    "expected_set": "FileSaveBlock",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "SaveFootnote": {
+    "expected_set": "SaveFootnote",
+    "exists": true,
+    "set_id": "SaveFootnote",
+    "match": true
+  },
+  "SaveUserInfoFile": {
+    "expected_set": "SaveUserInfoFile",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "ScrMacroDefine": {
+    "expected_set": "ScriptMacro",
+    "exists": true,
+    "set_id": "ScriptMacro",
+    "match": true
+  },
+  "ScrMacroRepeatDlg": {
+    "expected_set": "ScriptMacro",
+    "exists": true,
+    "set_id": "ScriptMacro",
+    "match": true
+  },
+  "SearchAddress": {
+    "expected_set": "SearchAddress",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "SearchForeign": {
+    "expected_set": "SearchForeign",
+    "exists": true,
+    "set_id": "",
+    "match": false
+  },
+  "SectionMasterPage": {
+    "expected_set": "SectionMasterPage",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "SendMailAttach": {
+    "expected_set": "FileSendMail",
+    "exists": true,
+    "set_id": "FileSendMail",
+    "match": true
+  },
+  "SendMailText": {
+    "expected_set": "FileSendMail",
+    "exists": true,
+    "set_id": "FileSendMail",
+    "match": true
+  },
+  "ShapeCopyPaste": {
+    "expected_set": "ShapeCopyPaste",
+    "exists": true,
+    "set_id": "ShapeCopyPaste",
+    "match": true
+  },
+  "ShapeGuideLine": {
+    "expected_set": "ShapeGuideLine",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "ShapeObjAttrDialog": {
+    "expected_set": "ShapeObject",
+    "exists": true,
+    "set_id": "ShapeObject",
+    "match": true
+  },
+  "ShapeObjComment": {
+    "expected_set": "ShapeObjComment",
+    "exists": true,
+    "set_id": "ShapeObject",
+    "match": false
+  },
+  "ShapeObjDialog": {
+    "expected_set": "ShapeObject",
+    "exists": true,
+    "set_id": "ShapeObject",
+    "match": true
+  },
+  "ShapeObjSaveAsPicture": {
+    "expected_set": "ShapeObjSaveAsPicture",
+    "exists": true,
+    "set_id": "ShapeObjSaveAsPicture",
+    "match": true
+  },
+  "ShapeObjectCopyPaste": {
+    "expected_set": "ShapeObjectCopyPaste",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "SolarToLunar": {
+    "expected_set": "SolarToLunar",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "Sort": {
+    "expected_set": "Sort",
+    "exists": true,
+    "set_id": "Sort",
+    "match": true
+  },
+  "SpellingCheck": {
+    "expected_set": "SpellingCheck",
+    "exists": true,
+    "set_id": "SpellingCheck",
+    "match": true
+  },
+  "Style": {
+    "expected_set": "Style",
+    "exists": true,
+    "set_id": "Style",
+    "match": true
+  },
+  "StyleDelete": {
+    "expected_set": "StyleDelete",
+    "exists": true,
+    "set_id": "StyleDelete",
+    "match": true
+  },
+  "StyleParaNumberBullet": {
+    "expected_set": "ParaShape",
+    "exists": true,
+    "set_id": "ParaShape",
+    "match": true
+  },
+  "StyleTemplate": {
+    "expected_set": "StyleTemplate",
+    "exists": true,
+    "set_id": "StyleTemplate",
+    "match": true
+  },
+  "Sum": {
+    "expected_set": "Sum",
+    "exists": true,
+    "set_id": "Sum",
+    "match": true
+  },
+  "TableAppendRow": {
+    "expected_set": "TableInsertLine",
+    "exists": true,
+    "set_id": "TableInsertLine",
+    "match": true
+  },
+  "TableCellShadeDec": {
+    "expected_set": "CellBorderFill",
+    "exists": true,
+    "set_id": "CellBorderFill",
+    "match": true
+  },
+  "TableCellShadeInc": {
+    "expected_set": "CellBorderFill",
+    "exists": true,
+    "set_id": "CellBorderFill",
+    "match": true
+  },
+  "TableCreate": {
+    "expected_set": "TableCreation",
+    "exists": true,
+    "set_id": "TableCreation",
+    "match": true
+  },
+  "TableDeleteCell": {
+    "expected_set": "SelectionOpt",
+    "exists": true,
+    "set_id": "SelectionOpt",
+    "match": true
+  },
+  "TableDeleteColumn": {
+    "expected_set": "TableDeleteLine",
+    "exists": true,
+    "set_id": "TableDeleteLine",
+    "match": true
+  },
+  "TableDeleteRow": {
+    "expected_set": "TableDeleteLine",
+    "exists": true,
+    "set_id": "TableDeleteLine",
+    "match": true
+  },
+  "TableDeleteRowColumn": {
+    "expected_set": "TableDeleteLine",
+    "exists": true,
+    "set_id": "TableDeleteLine",
+    "match": true
+  },
+  "TableDrawPen": {
+    "expected_set": "TableDrawPen",
+    "exists": true,
+    "set_id": "TableDrawPen",
+    "match": true
+  },
+  "TableFormula": {
+    "expected_set": "FieldCtrl",
+    "exists": true,
+    "set_id": "FieldCtrl",
+    "match": true
+  },
+  "TableInsertLeftColumn": {
+    "expected_set": "TableInsertLine",
+    "exists": true,
+    "set_id": "TableInsertLine",
+    "match": true
+  },
+  "TableInsertLowerRow": {
+    "expected_set": "TableInsertLine",
+    "exists": true,
+    "set_id": "TableInsertLine",
+    "match": true
+  },
+  "TableInsertRightColumn": {
+    "expected_set": "TableInsertLine",
+    "exists": true,
+    "set_id": "TableInsertLine",
+    "match": true
+  },
+  "TableInsertRowColumn": {
+    "expected_set": "TableInsertLine",
+    "exists": true,
+    "set_id": "TableInsertLine",
+    "match": true
+  },
+  "TableInsertUpperRow": {
+    "expected_set": "TableInsertLine",
+    "exists": true,
+    "set_id": "TableInsertLine",
+    "match": true
+  },
+  "TablePropertyDialog": {
+    "expected_set": "ShapeObject",
+    "exists": true,
+    "set_id": "ShapeObject",
+    "match": true
+  },
+  "TableSplitCell": {
+    "expected_set": "TableSplitCell",
+    "exists": true,
+    "set_id": "TableSplitCell",
+    "match": true
+  },
+  "TableStringToTable": {
+    "expected_set": "TableStrToTbl",
+    "exists": true,
+    "set_id": "TableStrToTbl",
+    "match": true
+  },
+  "TableSubtractRow": {
+    "expected_set": "TableDeleteLine",
+    "exists": true,
+    "set_id": "TableDeleteLine",
+    "match": true
+  },
+  "TableSwap": {
+    "expected_set": "TableSwap",
+    "exists": true,
+    "set_id": "TableSwap",
+    "match": true
+  },
+  "TableTableToString": {
+    "expected_set": "TableTblToStr",
+    "exists": true,
+    "set_id": "TableTblToStr",
+    "match": true
+  },
+  "TableTemplate": {
+    "expected_set": "TableTemplate",
+    "exists": true,
+    "set_id": "TableTemplate",
+    "match": true
+  },
+  "Table_AdjustSize": {
+    "expected_set": "Table_AdjustSize",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "TextCtrl": {
+    "expected_set": "TextCtrl",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "TextVertical": {
+    "expected_set": "TextVertical",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "TrackChange": {
+    "expected_set": "TrackChange",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "TransTranslate": {
+    "expected_set": "TransTranslate",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "VersionInfo": {
+    "expected_set": "VersionInfo",
+    "exists": true,
+    "set_id": "VersionInfo",
+    "match": true
+  },
+  "VfsAuthentication": {
+    "expected_set": "VfsAuthentication",
+    "exists": true,
+    "set_id": "VfsAuthentication",
+    "match": true
+  },
+  "ViewColorTheme": {
+    "expected_set": "ViewColorTheme",
+    "exists": false,
+    "error": "AttributeError"
+  },
+  "ViewGridOption": {
+    "expected_set": "GridInfo",
+    "exists": true,
+    "set_id": "GridInfo",
+    "match": true
+  },
+  "ViewShowGrid": {
+    "expected_set": "GridInfo",
+    "exists": true,
+    "set_id": "GridInfo",
+    "match": true
+  },
+  "ViewZoom": {
+    "expected_set": "ViewProperties",
+    "exists": true,
+    "set_id": "ViewProperties",
+    "match": true
+  },
+  "ViewZoomFitPage": {
+    "expected_set": "ViewProperties",
+    "exists": true,
+    "set_id": "ViewProperties",
+    "match": true
+  },
+  "ViewZoomFitWidth": {
+    "expected_set": "ViewProperties",
+    "exists": true,
+    "set_id": "ViewProperties",
+    "match": true
+  },
+  "ViewZoomNormal": {
+    "expected_set": "ViewProperties",
+    "exists": true,
+    "set_id": "ViewProperties",
+    "match": true
+  },
+  "XSecurity": {
+    "expected_set": "XSecurity",
+    "exists": false,
+    "error": "AttributeError"
+  }
+}

@@ -15,7 +15,9 @@ for f in sorted(actions.glob("*.py")):
     if f.stem in ("__init__", "base"):
         continue
     builders = sorted(
-        re.findall(r"^class (\w+)\(ParameterAction\):", f.read_text(encoding="utf-8"), re.M)
+        re.findall(
+            r"^class (\w+)\(ParameterAction\):", f.read_text(encoding="utf-8"), re.M
+        )
     )
     if not builders:
         continue

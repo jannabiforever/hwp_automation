@@ -1,0 +1,91 @@
+{
+  "MessageBox": {
+    "builder_set": "HHncMessageBox",
+    "set_id": "MessageBox",
+    "fields": {
+      "Caption": true,
+      "Flag": true,
+      "Result": true,
+      "string": false
+    }
+  },
+  "FormObjInputCodeTable": {
+    "builder_set": "HFormObjInputCodeTable",
+    "set_id": "CodeTable",
+    "fields": {
+      "DefaultCode": false,
+      "ResultString": false
+    }
+  },
+  "PresentationRange": {
+    "builder_set": "HPresentationRange",
+    "set_id": "Presentation",
+    "fields": {
+      "ExistPresentation": false
+    }
+  },
+  "ShapeObjComment": {
+    "builder_set": "HShapeObjComment",
+    "set_id": "ShapeObject",
+    "fields": {
+      "EditShapeObjCommentFlag": false,
+      "EditShapeObjCommentStr": false
+    }
+  },
+  "ImportCellData": {
+    "builder_set": "HImportCellData",
+    "set_id": "ImportCellData",
+    "fields": {
+      "AutoCreateDocument": false,
+      "Filepath": false,
+      "RowHeader": false
+    }
+  },
+  "InsertChart": {
+    "builder_set": "HChartObjShape",
+    "set_id": "ChartObjShape",
+    "fields": {
+      "ChartDataDialogDisable": false,
+      "ChartGroup": false,
+      "ChartIndex": false
+    }
+  },
+  "FileOpen": {
+    "builder_set": "HFileOpenSave",
+    "set_id": "FileOpenSave",
+    "fields": {
+      "filename": false,
+      "Format": false,
+      "OpenFlag": false,
+      "OpenReadOnly": false,
+      "Argument": false,
+      "Attributes": false
+    }
+  },
+  "FileSaveAs": {
+    "builder_set": "HFileOpenSave",
+    "set_id": "FileOpenSave",
+    "fields": {
+      "filename": false,
+      "Format": false,
+      "OpenFlag": false,
+      "Argument": false,
+      "Attributes": false
+    }
+  },
+  "FileTemplate": {
+    "builder_set": "HFileOpen",
+    "set_id": "FileOpen",
+    "fields": {
+      "OpenFileName": false,
+      "OpenFormat": false,
+      "OpenFlag": false,
+      "Argument": false
+    }
+  },
+  "SearchForeign": {
+    "builder_set": "HSearchForeign",
+    "set_id": "",
+    "fields": {}
+  }
+}
