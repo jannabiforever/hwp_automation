@@ -443,3 +443,67 @@ PoC 후 방향 확정. **`generated.py`는 vendored 참고 카탈로그(어떤 �
 - **근거:** ① `generated.py`는 strict 5737 errors이고 dispatch 그래프 복원에 런타임 오버라이드가 필요(부록 B·C) — 전체 stub 유지비용이 크다. ② Protocol 경계는 작고 통제 가능하며, structural typing이라 런타임 객체와 구조만 맞으면 된다. ③ 카탈로그 조회로 충분하다.
 - **영향:** §6 코드 생성기는 (선택적) Protocol 스캐폴딩 보조로 격하. §9 로드맵의 L1 전체 stub 단계는 삭제. `tools/genstub.py`·`tools/probe_runtime.py`는 PoC 기록으로만 보존.
 
+---
+
+### 부록 F — action_id 검증 1차: 공식 문서 대조 (2026-06-10)
+
+223개 빌더의 `action_id`(셋명 − H 추정값)를 두 단계로 검증했다.
+
+**1단계 — 런타임 GetDefault 전수 검증** (`tools/_validate_actions.py`, `tools/_validate_result.json`):
+
+- 유효 59 / 의심 164. 그러나 **GetDefault 반환값은 음성 증거로 쓸 수 없음이 판명** —
+  공식 문서에 실재하는 액션(`DropCap`, `CellBorderFill`, `Sort` 등)도 컨텍스트(표 안/블록 선택)가
+  없으면 False를 반환한다. True는 "액션 존재"의 강한 증거지만 False는 무정보.
+
+**2단계 — 한컴 공식 문서 대조** (사용자 제공 PDF 3종 → `tools/_action_table.json` 추출):
+
+- **ActionObject.pdf**: 공식 액션 테이블 (액션 ID ↔ 파라미터셋, 2005). `TableCreate→TableCreation`처럼
+  액션명 ≠ 셋명인 케이스가 전부 명시되어 추정 오류의 1차 교정 근거.
+- **ParameterSetObject.pdf** (2010): 셋 정의. "GetPos API에서 사용" 류의 **조회/API/이벤트 전용 셋**과
+  PIT_SET 항목으로만 쓰이는 **서브셋 DTO**(HDrawLayOut 등 → HShapeObject의 ShapeDraw* 항목)를 식별.
+- **HwpAutomation.pdf**: IHwpObject 메서드 레퍼런스. **`CreateAction(actid)` 성공 여부 +
+  `IDHwpAction.SetID`가 액션↔셋 페어링의 런타임 ground truth 오라클**임을 확인 (p.48-49).
+
+**판정 결과** (`tools/_builder_decisions.json`, 적용 검증 `tools/_check_decisions_applied.py`):
+
+| 판정 | 수 | 내용 |
+|------|---:|------|
+| confirm | 59 | 런타임 GetDefault=True — TODO 제거 (FileOpen·FileSaveAs·MemoShape는 2005 문서와 셋 페어링 상이 주석) |
+| fix | 46 | 공식 문서 액션 ID로 교정 (`TableCreation→TableCreate`, `ParaShape→ParagraphShape`, `BookMark→Bookmark`, `FindReplace→AllReplace` 등) |
+| doc-keep | 7 | 문서상 실재, GetDefault=False는 컨텍스트 의존 (DropCap, CellBorderFill, Sort, Sum, HyperlinkJump, SearchAddress, SearchForeign) |
+| remove | 61 | 빌더 부적합 삭제 — 조회/API/이벤트 전용 12 (HGetText, HMousePos, HAppState …) + 서브셋 DTO 49 (HDraw* 22, HForm* 속성 9, HBorderFill 계열, HPageDef …). draw.py는 전원 삭제로 파일 제거 |
+| unverified | 50 | 문서(2005/2010)에 없는 신규 셋 (Bibliography*, TrackChange, CertDRM …) — 추정 유지 + TODO |
+
+223 → **162개 빌더**. basedpyright strict 0 errors, ruff clean 유지.
+
+**검증 2차 — CreateAction 오라클 전수 프로브** (`tools/_probe_action_pairing.py` →
+`tools/_probe_result.json`, 필드 수준 보강 `tools/_probe_followup.py`):
+
+235개(빌더 + 문서 alternates)를 `CreateAction(aid).SetID`로 조회 →
+**페어링 일치 173 / 불일치 10 / CreateAction 미노출 52**.
+
+- **CreateAction 은 완전한 오라클이 아니다 (중요).** 문서·런타임 모두 실재하는 액션
+  (`SaveBlockAction`, `SearchAddress` 등)도 MISSING 으로 나온다 — Run 전용/컨텍스트
+  등록 액션은 CreateAction 으로 인스턴스화되지 않는다. 따라서 **MISSING 은 "액션 없음"의
+  증거가 못 된다**. MATCH(강한 양성)와 MISMATCH(실제 신호)만 신뢰한다.
+- **`ItemExist` 도 스키마 오라클이 아니다.** GetDefault 가 채운 항목만 True 라
+  (GetDefault=False 교훈과 동형) 빈 컨텍스트에선 대부분 False. 셋 정체성은 `SetID` 가 본다.
+
+**10개 MISMATCH 판정·조치:**
+
+| 액션 | 빌더 SetID 기대 | 실제 SetID | 판정·조치 |
+|------|------|------|------|
+| FileOpen / FileSaveAs | FileOpen/FileSaveAs | FileOpenSave | 별칭 — GetDefault 통과(검증 1차 ok), 유지 |
+| FormObjInputCodeTable | FormObjInputCodeTable | CodeTable | 레지스트리명≠SetID 별칭, 유지 |
+| PresentationRange | PresentationRange | Presentation | 별칭, 유지 |
+| ShapeObjComment | ShapeObjComment | ShapeObject | 별칭, 유지 |
+| MessageBox | HncMessageBox | MessageBox | 별칭(필드 3/4 일치), 유지 |
+| **InsertChart** | OleCreation | ChartObjShape | **교정: ChartObjShape 빌더 action_id→InsertChart**, OleCreation alternates 에서 제거 |
+| MacroRepeatDlg | KeyMacro | ScriptMacro | KeyMacro alternates 에서 제거 |
+| MemoShape | MemoShape | SecDef | 캐논 셋 SecDef 확정(문서 일치) — 서브셋만 다룸 주석, round-trip TODO |
+| SearchForeign | SearchForeign | (공백) | 파라미터셋 없는 액션 — 주석 명시(Run 충분) |
+
+**최종: 162개 빌더.** confirm 60(ChartObjShape 승격) / unverified 49. basedpyright strict
+0 errors, ruff clean. 잔여 unverified 49개는 CreateAction MISSING(오라클 한계로 무정보)이라
+round-trip Execute 테스트로만 확정 가능 — 향후 통합 테스트 대상.
+
