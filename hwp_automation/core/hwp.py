@@ -5,23 +5,54 @@
   콜드 스타트가 비싸므로(~2.3초), 한 번 띄운 프로세스를 재사용한다.
 - 결정적 정리: close()/컨텍스트 매니저가 주 경로, __del__은 안전망.
   Quit() 후에도 Hwp.exe가 잔존하므로, '우리가 띄운' PID만 골라 강제 종료한다.
+- COM 경계의 com_error 는 HwpComError 로 변환해 사용자에게 노출한다.
 """
 
 from __future__ import annotations
 
 import contextlib
+import functools
 import subprocess
 from typing import TYPE_CHECKING, ClassVar, cast
 
 import pythoncom
 from win32com.client import gencache
 
+from ..enums import FieldNumber, FieldOption, FileFormat, MoveId, TextFormat
+from ..errors import HwpComError
+
 if TYPE_CHECKING:
+    from collections.abc import Callable
+    from typing import Concatenate
+
     from .._com import HasHSet, HwpCom
     from ..actions import ParameterAction
 
 _PROG_ID = "HWPFrame.HwpObject"
 _SECURITY_MODULE = ("FilePathCheckDLL", "FilePathCheckerModule")
+
+# COM 예외 타입 (win32com 환경에 따라 pythoncom.com_error 로 노출).
+_COM_ERROR: type[BaseException] = getattr(pythoncom, "com_error", Exception)
+
+
+def _wrap_com[**P, R](
+    fn: Callable[Concatenate[Hwp, P], R],
+) -> Callable[Concatenate[Hwp, P], R]:
+    """COM 호출의 ``com_error`` 를 ``HwpComError`` 로 변환한다."""
+
+    @functools.wraps(fn)
+    def inner(self: Hwp, *args: P.args, **kwargs: P.kwargs) -> R:
+        try:
+            return fn(self, *args, **kwargs)
+        except _COM_ERROR as e:
+            raise HwpComError.from_com(e) from e
+
+    return inner
+
+
+def _split_fields(raw: str) -> list[str]:
+    """GetFieldList 반환 문자열(0x02 구분)을 리스트로 분리한다."""
+    return raw.split("\x02") if raw else []
 
 
 def _hwp_pids() -> set[int]:
@@ -102,7 +133,8 @@ class Hwp:
             )
         self._owned_pids = set()
 
-    # --- API ---
+    # --- 액션 ---
+    @_wrap_com
     def execute(self, action: ParameterAction) -> bool:
         """액션 빌더를 실행한다 (GetDefault → fill → Execute)."""
         pset = cast("HasHSet", getattr(self._raw.HParameterSet, action.set_name))
@@ -110,6 +142,96 @@ class Hwp:
         action.fill(pset)
         return self._raw.HAction.Execute(action.action_id, pset.HSet)
 
-    def get_text(self) -> str:
-        """문서 전체 텍스트 (UNICODE 포맷 — TEXT는 win32com에서 인코딩 손실)."""
-        return self._raw.GetTextFile("UNICODE", "")
+    @_wrap_com
+    def run(self, action_id: str) -> None:
+        """파라미터 없는 단순 액션을 실행한다 (예: ``MoveDocBegin``)."""
+        self._raw.Run(action_id)
+
+    # --- 파일 입출력 ---
+    @_wrap_com
+    def open(self, path: str, fmt: str = "", arg: str = "") -> bool:
+        """문서를 연다. fmt 가 빈 문자열이면 자동 인식."""
+        return self._raw.Open(path, fmt, arg)
+
+    @_wrap_com
+    def save(self, dirty_only: bool = True) -> bool:
+        """현재 문서를 저장한다 (경로 미지정이면 대화상자)."""
+        return self._raw.Save(dirty_only)
+
+    @_wrap_com
+    def save_as(self, path: str, fmt: str = FileFormat.HWP, arg: str = "") -> bool:
+        """현재 문서를 지정 경로/포맷으로 저장한다."""
+        return self._raw.SaveAs(path, fmt, arg)
+
+    @_wrap_com
+    def insert(self, path: str, fmt: str = "", arg: str = "") -> bool:
+        """현재 캐럿 위치에 문서 파일을 끼워 넣는다."""
+        return self._raw.Insert(path, fmt, arg)
+
+    @_wrap_com
+    def get_text(self, fmt: str = TextFormat.UNICODE) -> str:
+        """문서 전체 텍스트 (UNICODE 기본 — TEXT는 win32com에서 인코딩 손실)."""
+        return self._raw.GetTextFile(fmt, "")
+
+    # --- 이동 ---
+    @_wrap_com
+    def move_pos(self, move_id: MoveId | int, para: int = 0, pos: int = 0) -> bool:
+        """캐럿을 이동한다 (MoveId 또는 para/pos 좌표)."""
+        return self._raw.MovePos(int(move_id), para, pos)
+
+    @_wrap_com
+    def get_pos(self) -> tuple[int, int, int]:
+        """현재 캐럿 위치 ``(list, para, pos)`` 를 얻는다."""
+        return self._raw.GetPos()
+
+    @_wrap_com
+    def set_pos(self, list_id: int, para: int, pos: int) -> bool:
+        """캐럿을 ``(list, para, pos)`` 위치로 옮긴다."""
+        return self._raw.SetPos(list_id, para, pos)
+
+    # --- 필드(누름틀/데이터 필드) ---
+    @_wrap_com
+    def create_field(self, name: str, direction: str = "", memo: str = "") -> bool:
+        """현재 위치에 누름틀 필드를 만든다."""
+        return self._raw.CreateField(direction, memo, name)
+
+    @_wrap_com
+    def field_exist(self, field: str) -> bool:
+        """지정한 필드가 문서에 존재하는지 검사한다."""
+        return self._raw.FieldExist(field)
+
+    @_wrap_com
+    def move_to_field(
+        self,
+        field: str,
+        *,
+        text: bool = True,
+        start: bool = True,
+        select: bool = False,
+    ) -> bool:
+        """지정한 필드로 캐럿을 이동한다."""
+        return self._raw.MoveToField(field, text, start, select)
+
+    @_wrap_com
+    def get_field_text(self, field: str) -> str:
+        """지정한 필드의 텍스트를 얻는다."""
+        return self._raw.GetFieldText(field)
+
+    @_wrap_com
+    def put_field_text(self, field: str, text: str) -> None:
+        """지정한 필드의 내용을 채운다 (기존 내용은 지워짐)."""
+        self._raw.PutFieldText(field, text)
+
+    @_wrap_com
+    def get_field_list(
+        self,
+        number: FieldNumber = FieldNumber.PLAIN,
+        option: FieldOption = FieldOption.NONE,
+    ) -> list[str]:
+        """문서 중 필드 이름 리스트를 얻는다."""
+        return _split_fields(self._raw.GetFieldList(int(number), int(option)))
+
+    @_wrap_com
+    def get_cur_field_name(self, option: FieldOption = FieldOption.NONE) -> str:
+        """현재 캐럿 위치의 필드 이름을 얻는다 (없으면 빈 문자열)."""
+        return self._raw.GetCurFieldName(int(option))
