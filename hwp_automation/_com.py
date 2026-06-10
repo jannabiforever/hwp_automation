@@ -5,7 +5,8 @@ generated.py(makepy 산출물)는 strict에서 타입이 잡히지 않으므로(
 런타임 객체는 win32com이 EnsureDispatch로 돌려주는 실제 COM 객체이며,
 이 Protocol들은 그 구조적 부분집합(structural subset)이다.
 
-다음 단계(생성기 전체 확장)에서 generated.pyi 자동 생성으로 대체될 예정.
+generated.py 는 참고 카탈로그로만 쓰고 타입 소스로 삼지 않는다(설계 보고서 부록 E).
+각 H* 파라미터셋의 셋 Protocol은 actions/ 의 해당 모듈이 자체 정의한다.
 """
 
 from __future__ import annotations
@@ -17,18 +18,6 @@ class HasHSet(Protocol):
     """모든 H* 파라미터셋이 갖는 백킹 셋(IDHwpParameterSet) 핸들."""
 
     HSet: object
-
-
-class HInsertTextSet(HasHSet, Protocol):
-    """HParameterSet.HInsertText — 텍스트 삽입 파라미터셋."""
-
-    Text: str
-
-
-class ParameterSets(Protocol):
-    """hwp.HParameterSet — 파라미터셋 레지스트리 (PoC: InsertText만 노출)."""
-
-    HInsertText: HInsertTextSet
 
 
 class HAction(Protocol):
@@ -51,7 +40,7 @@ class HwpCom(Protocol):
     """HWPFrame.HwpObject(IHwpObject)의 사용 표면."""
 
     HAction: HAction
-    HParameterSet: ParameterSets
+    HParameterSet: object  # H* 셋 레지스트리: action.set_name 으로 getattr 접근
     XHwpWindows: _Windows
 
     def RegisterModule(self, module_type: str, module_name: str) -> bool: ...

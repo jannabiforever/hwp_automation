@@ -103,9 +103,9 @@ class Hwp:
         self._owned_pids = set()
 
     # --- API ---
-    def execute[TSet: HasHSet](self, action: ParameterAction[TSet]) -> bool:
+    def execute(self, action: ParameterAction) -> bool:
         """액션 빌더를 실행한다 (GetDefault → fill → Execute)."""
-        pset = action.select(self._raw.HParameterSet)
+        pset = cast("HasHSet", getattr(self._raw.HParameterSet, action.set_name))
         self._raw.HAction.GetDefault(action.action_id, pset.HSet)
         action.fill(pset)
         return self._raw.HAction.Execute(action.action_id, pset.HSet)
