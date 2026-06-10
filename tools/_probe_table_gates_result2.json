@@ -1,0 +1,38 @@
+{
+  "A_listsel_delete": {
+    "cleared": "",
+    "neighbor": "KEEP",
+    "shape_kept": [
+      true,
+      true
+    ]
+  },
+  "A_re_clear_empty": {
+    "cleared": "",
+    "neighbor": "KEEP",
+    "shape_kept": [
+      true,
+      true
+    ]
+  },
+  "A_multipara_clear": {
+    "cleared": "",
+    "neighbor": "KEEP"
+  },
+  "B_cellblock_erase": {
+    "cleared": "",
+    "neighbor": "KEEP",
+    "shape_kept": [
+      true,
+      true
+    ]
+  },
+  "C_selectall_delete": {
+    "cleared": "",
+    "neighbor": "KEEP",
+    "shape_kept": [
+      true,
+      true
+    ]
+  }
+}

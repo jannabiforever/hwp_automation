@@ -1,0 +1,108 @@
+{
+  "bounds_3x2": [
+    3,
+    2
+  ],
+  "rowcol_in_cellblock": [
+    1,
+    1
+  ],
+  "rowcol_in_extend": [
+    1,
+    1
+  ],
+  "read_cellblock_saveblock": "\r\nX00\r\n\r\n\r\nY11\r\n\r\n\r\n",
+  "move_select": true,
+  "read_moveselect_saveblock": "\r\nX00\r\n\r\n\r\nY11\r\n\r\n\r\n",
+  "read_initscan": {
+    "state": 2,
+    "text": "X00"
+  },
+  "pos_in_cell_1_0": [
+    4,
+    0,
+    0
+  ],
+  "pos_outside": [
+    0,
+    0,
+    24
+  ],
+  "reenter_setpos": true,
+  "pos_after_reenter": [
+    4,
+    0,
+    0
+  ],
+  "movetocell_after_reenter": true,
+  "insert_line": {
+    "side0": {
+      "ok": true,
+      "before": [
+        2,
+        2
+      ],
+      "after": [
+        2,
+        3
+      ]
+    },
+    "side1": {
+      "ok": true,
+      "before": [
+        2,
+        2
+      ],
+      "after": [
+        2,
+        3
+      ]
+    },
+    "side2": {
+      "ok": true,
+      "before": [
+        2,
+        2
+      ],
+      "after": [
+        3,
+        2
+      ]
+    },
+    "side3": {
+      "ok": true,
+      "before": [
+        2,
+        2
+      ],
+      "after": [
+        3,
+        2
+      ]
+    }
+  },
+  "delete_line": {
+    "type0": {
+      "ok": true,
+      "before": [
+        3,
+        3
+      ],
+      "after": [
+        3,
+        2
+      ]
+    },
+    "type1": {
+      "ok": true,
+      "before": [
+        3,
+        3
+      ],
+      "after": [
+        2,
+        3
+      ]
+    }
+  }
+}
