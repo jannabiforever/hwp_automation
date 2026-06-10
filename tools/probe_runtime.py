@@ -80,7 +80,9 @@ def main() -> None:
             actual = safe_attr(pset, name)
             if actual != name:
                 diffs.append((name, actual))
-        print(f"  {len(names)}개 중 일치 {len(names) - len(diffs)}, 불일치 {len(diffs)}")
+        print(
+            f"  {len(names)}개 중 일치 {len(names) - len(diffs)}, 불일치 {len(diffs)}"
+        )
         for n, a in diffs:
             print(f"    DIFF {n:24} -> {a}")
     finally:
