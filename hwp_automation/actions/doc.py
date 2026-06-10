@@ -22,7 +22,8 @@ class HDocDRMSet(HasHSet, Protocol):
 class DocDRM(ParameterAction):
     """문서 DRM(보안) 설정을 적용한다."""
 
-    action_id: ClassVar[str] = "DocDRM"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "DocDRM"
     set_name: ClassVar[str] = "HDocDRM"
     ask_cert: int | None = None
     cert: str | None = None
@@ -51,7 +52,8 @@ class HDocDataSet(HasHSet, Protocol):
 class DocData(ParameterAction):
     """문서 데이터 종류를 지정한다."""
 
-    action_id: ClassVar[str] = "DocData"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "DocData"
     set_name: ClassVar[str] = "HDocData"
     type: str | None = None
 
@@ -73,7 +75,7 @@ class HDocFiltersSet(HasHSet, Protocol):
 class DocFilters(ParameterAction):
     """문서 입출력 필터를 설정한다."""
 
-    action_id: ClassVar[str] = "DocFilters"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "GetDocFilters"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HDocFilters"
     doc_filters: str | None = None
     hide: str | None = None
@@ -101,7 +103,7 @@ class HDocFindInfoSet(HasHSet, Protocol):
 class DocFindInfo(ParameterAction):
     """문서 내 위치(찾기) 정보를 지정한다."""
 
-    action_id: ClassVar[str] = "DocFindInfo"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "DocFindNext"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HDocFindInfo"
     list_id: int | None = None
     para_id: int | None = None

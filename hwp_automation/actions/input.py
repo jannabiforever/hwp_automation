@@ -20,7 +20,7 @@ class HInputDateStyleSet(HasHSet, Protocol):
 class InputDateStyle(ParameterAction):
     """커서 위치에 지정한 형식의 날짜를 입력한다."""
 
-    action_id: ClassVar[str] = "InputDateStyle"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "InputDateStyle"
     set_name: ClassVar[str] = "HInputDateStyle"
     date_style_data_form: str | None = None
     date_style_type: int | None = None
@@ -47,7 +47,7 @@ class HInputHanjaSet(HasHSet, Protocol):
 class InputHanja(ParameterAction):
     """한글을 한자로(또는 그 반대로) 변환해 입력한다."""
 
-    action_id: ClassVar[str] = "InputHanja"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "InputHanja"
     set_name: ClassVar[str] = "HInputHanja"
     hangul: str | None = None
     hanja: str | None = None
@@ -84,7 +84,7 @@ class HInputHanjaBusuSet(HasHSet, Protocol):
 class InputHanjaBusu(ParameterAction):
     """부수로 한자를 찾아 입력한다."""
 
-    action_id: ClassVar[str] = "InputHanjaBusu"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "InputHanjaBusu"
     set_name: ClassVar[str] = "HInputHanjaBusu"
     busu_string: str | None = None
     length: int | None = None
@@ -119,7 +119,7 @@ class HInputHanjaMeanSet(HasHSet, Protocol):
 class InputHanjaMean(ParameterAction):
     """뜻과 음으로 한자를 찾아 입력한다."""
 
-    action_id: ClassVar[str] = "InputHanjaMean"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "InputHanjaMean"
     set_name: ClassVar[str] = "HInputHanjaMean"
     mean_string: str | None = None
 

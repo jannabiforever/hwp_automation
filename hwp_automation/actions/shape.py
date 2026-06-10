@@ -23,7 +23,7 @@ class HShapeCopyPasteSet(HasHSet, Protocol):
 class ShapeCopyPaste(ParameterAction):
     """개체를 복사/붙여넣기 할 때 셀 속성 등 적용 범위를 설정한다."""
 
-    action_id: ClassVar[str] = "ShapeCopyPaste"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "ShapeCopyPaste"
     set_name: ClassVar[str] = "HShapeCopyPaste"
     cell_attr: int | None = None
     cell_border: int | None = None
@@ -64,7 +64,9 @@ class HShapeGuideLineSet(HasHSet, Protocol):
 class ShapeGuideLine(ParameterAction):
     """개체 안내선(가이드라인) 표시·동작을 설정한다."""
 
-    action_id: ClassVar[str] = "ShapeGuideLine"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = (
+        "ShapeGuideLine"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    )
     set_name: ClassVar[str] = "HShapeGuideLine"
     base_line_horz: int | None = None
     base_line_vert: int | None = None
@@ -112,7 +114,7 @@ class HShapeObjCommentSet(HasHSet, Protocol):
 class ShapeObjComment(ParameterAction):
     """개체에 달린 메모(주석)를 편집한다."""
 
-    action_id: ClassVar[str] = "ShapeObjComment"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "ShapeObjComment"
     set_name: ClassVar[str] = "HShapeObjComment"
     edit_shape_obj_comment_flag: int | None = None
     edit_shape_obj_comment_str: str | None = None
@@ -136,9 +138,7 @@ class HShapeObjSaveAsPictureSet(HasHSet, Protocol):
 class ShapeObjSaveAsPicture(ParameterAction):
     """개체를 그림 파일로 저장한다."""
 
-    action_id: ClassVar[str] = (
-        "ShapeObjSaveAsPicture"  # TODO: 런타임 검증 (셋명 기반 추정)
-    )
+    action_id: ClassVar[str] = "ShapeObjSaveAsPicture"
     set_name: ClassVar[str] = "HShapeObjSaveAsPicture"
     ext: str | None = None
     path: str | None = None
@@ -204,9 +204,16 @@ class HShapeObjectSet(HasHSet, Protocol):
 
 @dataclass
 class ShapeObject(ParameterAction):
-    """개체의 위치·크기·배치 등 속성을 설정한다."""
+    """개체의 위치·크기·배치 등 속성을 설정한다.
 
-    action_id: ClassVar[str] = "ShapeObject"  # TODO: 런타임 검증 (셋명 기반 추정)
+    동일 셋을 쓰는 다른 액션: ShapeObjDialog, ShapeObjAttrDialog, PictureInsertDialog,
+    EquationPropertyDialog, FormObjectPropertyDialog, DrawObjCreatorLine,
+    DrawObjCreatorRectangle, DrawObjCreatorEllipse
+    """
+
+    action_id: ClassVar[str] = (
+        "TablePropertyDialog"  # 공식 문서 확인 (ActionObject.pdf)
+    )
     set_name: ClassVar[str] = "HShapeObject"
     adjust_prev_obj_attr: int | None = None
     adjust_selection: int | None = None
@@ -364,11 +371,12 @@ class HShapeObjectCopyPasteSet(HasHSet, Protocol):
 
 @dataclass
 class ShapeObjectCopyPaste(ParameterAction):
-    """개체를 복사/붙여넣기 할 때 채우기·선 등 적용 속성을 설정한다."""
+    """개체를 복사/붙여넣기 할 때 채우기·선 등 적용 속성을 설정한다.
 
-    action_id: ClassVar[str] = (
-        "ShapeObjectCopyPaste"  # TODO: 런타임 검증 (셋명 기반 추정)
-    )
+    TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요.
+    """
+
+    action_id: ClassVar[str] = "ShapeObjectCopyPaste"
     set_name: ClassVar[str] = "HShapeObjectCopyPaste"
     shape_object_fill: int | None = None
     shape_object_line: int | None = None

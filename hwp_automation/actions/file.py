@@ -19,7 +19,8 @@ class HFileConvertSet(HasHSet, Protocol):
 class FileConvert(ParameterAction):
     """파일을 지정한 형식으로 변환한다."""
 
-    action_id: ClassVar[str] = "FileConvert"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "FileConvert"
     set_name: ClassVar[str] = "HFileConvert"
     format: str | None = None
 
@@ -27,42 +28,6 @@ class FileConvert(ParameterAction):
         s = cast("HFileConvertSet", pset)
         if self.format is not None:
             s.Format = self.format
-
-
-class HFileInfoSet(HasHSet, Protocol):
-    """HParameterSet.HFileInfo 의 셋 Protocol."""
-
-    Compressed: int
-    Encrypted: int
-    Format: str
-    VersionNum: int
-    VersionStr: str
-
-
-@dataclass
-class FileInfo(ParameterAction):
-    """파일의 정보(압축·암호화·형식·버전)를 조회한다."""
-
-    action_id: ClassVar[str] = "FileInfo"  # TODO: 런타임 검증 (셋명 기반 추정)
-    set_name: ClassVar[str] = "HFileInfo"
-    compressed: int | None = None
-    encrypted: int | None = None
-    format: str | None = None
-    version_num: int | None = None
-    version_str: str | None = None
-
-    def fill(self, pset: object) -> None:
-        s = cast("HFileInfoSet", pset)
-        if self.compressed is not None:
-            s.Compressed = self.compressed
-        if self.encrypted is not None:
-            s.Encrypted = self.encrypted
-        if self.format is not None:
-            s.Format = self.format
-        if self.version_num is not None:
-            s.VersionNum = self.version_num
-        if self.version_str is not None:
-            s.VersionStr = self.version_str
 
 
 class HFileOpenSet(HasHSet, Protocol):
@@ -87,7 +52,9 @@ class HFileOpenSet(HasHSet, Protocol):
 class FileOpen(ParameterAction):
     """파일을 연다."""
 
-    action_id: ClassVar[str] = "FileOpen"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # 런타임 GetDefault 확인 — 단 2005 문서는 FileOpen 액션을 FileOpenSave 셋과
+    # 페어링 (CreateAction 프로브 예정)
+    action_id: ClassVar[str] = "FileOpen"
     set_name: ClassVar[str] = "HFileOpen"
     argument: str | None = None
     modified_flag: int | None = None
@@ -147,9 +114,12 @@ class HFileOpenSaveSet(HasHSet, Protocol):
 
 @dataclass
 class FileOpenSave(ParameterAction):
-    """파일 열기/저장 공통 옵션을 설정한다."""
+    """파일 열기/저장 공통 옵션을 설정한다.
 
-    action_id: ClassVar[str] = "FileOpenSave"  # TODO: 런타임 검증 (셋명 기반 추정)
+    동일 셋을 쓰는 다른 액션: FileOpen, FileSaveAs, FileSaveAsHwp97, FileOpenMRU
+    """
+
+    action_id: ClassVar[str] = "FileSave"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HFileOpenSave"
     argument: str | None = None
     attributes: int | None = None
@@ -199,7 +169,9 @@ class HFileSaveAsSet(HasHSet, Protocol):
 class FileSaveAs(ParameterAction):
     """현재 문서를 다른 이름으로 저장한다."""
 
-    action_id: ClassVar[str] = "FileSaveAs"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # 런타임 GetDefault 확인 — 단 2005 문서는 FileSaveAs 액션을 FileOpenSave 셋과
+    # 페어링 (CreateAction 프로브 예정)
+    action_id: ClassVar[str] = "FileSaveAs"
     set_name: ClassVar[str] = "HFileSaveAs"
     argument: str | None = None
     modified_flag: int | None = None
@@ -257,7 +229,9 @@ class HFileSaveBlockSet(HasHSet, Protocol):
 class FileSaveBlock(ParameterAction):
     """선택한 블록을 파일로 저장한다."""
 
-    action_id: ClassVar[str] = "FileSaveBlock"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # 공식 문서 확인 (ActionObject.pdf). CreateAction 으로는 미노출(Run 전용
+    # 액션이라 오라클이 못 잡음) — 문서 근거로 확정.
+    action_id: ClassVar[str] = "SaveBlockAction"
     set_name: ClassVar[str] = "HFileSaveBlock"
     argument: str | None = None
     format: str | None = None
@@ -287,7 +261,8 @@ class HFileSaveDaisySet(HasHSet, Protocol):
 class FileSaveDaisy(ParameterAction):
     """문서를 데이지(DAISY) 형식으로 저장한다."""
 
-    action_id: ClassVar[str] = "FileSaveDaisy"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "FileSaveDaisy"
     set_name: ClassVar[str] = "HFileSaveDaisy"
     author: str | None = None
     folder_name: str | None = None
@@ -327,7 +302,7 @@ class HFileSecuritySet(HasHSet, Protocol):
 class FileSecurity(ParameterAction):
     """문서 보안(DRM·복사/인쇄 제한·암호)을 설정한다."""
 
-    action_id: ClassVar[str] = "FileSecurity"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "FileSecurity"
     set_name: ClassVar[str] = "HFileSecurity"
     drmdll_version: str | None = None
     doc_flag: int | None = None
@@ -372,9 +347,12 @@ class HFileSendMailSet(HasHSet, Protocol):
 
 @dataclass
 class FileSendMail(ParameterAction):
-    """현재 문서를 첨부해 메일로 보낸다."""
+    """현재 문서를 첨부해 메일로 보낸다.
 
-    action_id: ClassVar[str] = "FileSendMail"  # TODO: 런타임 검증 (셋명 기반 추정)
+    동일 셋을 쓰는 다른 액션: SendMailText
+    """
+
+    action_id: ClassVar[str] = "SendMailAttach"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HFileSendMail"
     filepath: str | None = None
     subject: str | None = None
@@ -405,7 +383,7 @@ class HFileSetSecuritySet(HasHSet, Protocol):
 class FileSetSecurity(ParameterAction):
     """문서에 복사/인쇄 제한과 암호를 적용한다."""
 
-    action_id: ClassVar[str] = "FileSetSecurity"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "FileSetSecurity"
     set_name: ClassVar[str] = "HFileSetSecurity"
     no_copy: int | None = None
     no_print: int | None = None
@@ -431,7 +409,8 @@ class HFileXMLSchemaSet(HasHSet, Protocol):
 class FileXMLSchema(ParameterAction):
     """XML 스키마 노드 생성 옵션을 설정한다."""
 
-    action_id: ClassVar[str] = "FileXMLSchema"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "FileXMLSchema"
     set_name: ClassVar[str] = "HFileXMLSchema"
     node_creation_option: int | None = None
 

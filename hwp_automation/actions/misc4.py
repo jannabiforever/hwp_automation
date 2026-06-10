@@ -19,9 +19,12 @@ class HBookMarkSet(HasHSet, Protocol):
 
 @dataclass
 class BookMark(ParameterAction):
-    """책갈피를 설정한다."""
+    """책갈피를 설정한다.
 
-    action_id: ClassVar[str] = "BookMark"  # TODO: 런타임 검증 (셋명 기반 추정)
+    동일 셋을 쓰는 다른 액션: ModifyBookmark
+    """
+
+    action_id: ClassVar[str] = "Bookmark"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HBookMark"
     command: int | None = None
     name: str | None = None
@@ -57,7 +60,9 @@ class HBrailleConvertSet(HasHSet, Protocol):
 class BrailleConvert(ParameterAction):
     """점자 변환 옵션을 설정한다."""
 
-    action_id: ClassVar[str] = "BrailleConvert"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = (
+        "BrailleConvert"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    )
     set_name: ClassVar[str] = "HBrailleConvert"
     char_height: int | None = None
     char_spacing: int | None = None
@@ -97,142 +102,6 @@ class BrailleConvert(ParameterAction):
             s.TargetView = self.target_view
 
 
-class HBulletShapeSet(HasHSet, Protocol):
-    """HParameterSet.HBulletShape 의 셋 Protocol."""
-
-    Alignment: int
-    AutoIndent: int
-    BulletChar: int
-    Checkable: int
-    CheckedBulletChar: int
-    HasCharShape: int
-    HasImage: int
-    TextOffset: int
-    TextOffsetType: int
-    UseInstWidth: int
-    WidthAdjust: int
-
-
-@dataclass
-class BulletShape(ParameterAction):
-    """글머리표 모양을 설정한다."""
-
-    action_id: ClassVar[str] = "BulletShape"  # TODO: 런타임 검증 (셋명 기반 추정)
-    set_name: ClassVar[str] = "HBulletShape"
-    alignment: int | None = None
-    auto_indent: int | None = None
-    bullet_char: int | None = None
-    checkable: int | None = None
-    checked_bullet_char: int | None = None
-    has_char_shape: int | None = None
-    has_image: int | None = None
-    text_offset: int | None = None
-    text_offset_type: int | None = None
-    use_inst_width: int | None = None
-    width_adjust: int | None = None
-
-    def fill(self, pset: object) -> None:
-        s = cast("HBulletShapeSet", pset)
-        if self.alignment is not None:
-            s.Alignment = self.alignment
-        if self.auto_indent is not None:
-            s.AutoIndent = self.auto_indent
-        if self.bullet_char is not None:
-            s.BulletChar = self.bullet_char
-        if self.checkable is not None:
-            s.Checkable = self.checkable
-        if self.checked_bullet_char is not None:
-            s.CheckedBulletChar = self.checked_bullet_char
-        if self.has_char_shape is not None:
-            s.HasCharShape = self.has_char_shape
-        if self.has_image is not None:
-            s.HasImage = self.has_image
-        if self.text_offset is not None:
-            s.TextOffset = self.text_offset
-        if self.text_offset_type is not None:
-            s.TextOffsetType = self.text_offset_type
-        if self.use_inst_width is not None:
-            s.UseInstWidth = self.use_inst_width
-        if self.width_adjust is not None:
-            s.WidthAdjust = self.width_adjust
-
-
-class HCaptionSet(HasHSet, Protocol):
-    """HParameterSet.HCaption 의 셋 Protocol."""
-
-    CapFullSize: int
-    Gap: int
-    Side: int
-    Width: int
-
-
-@dataclass
-class Caption(ParameterAction):
-    """캡션(번호 매기기 대상의 설명문) 위치/크기를 설정한다."""
-
-    action_id: ClassVar[str] = "Caption"  # TODO: 런타임 검증 (셋명 기반 추정)
-    set_name: ClassVar[str] = "HCaption"
-    cap_full_size: int | None = None
-    gap: int | None = None
-    side: int | None = None
-    width: int | None = None
-
-    def fill(self, pset: object) -> None:
-        s = cast("HCaptionSet", pset)
-        if self.cap_full_size is not None:
-            s.CapFullSize = self.cap_full_size
-        if self.gap is not None:
-            s.Gap = self.gap
-        if self.side is not None:
-            s.Side = self.side
-        if self.width is not None:
-            s.Width = self.width
-
-
-class HCaptureEndSet(HasHSet, Protocol):
-    """HParameterSet.HCaptureEnd 의 셋 Protocol."""
-
-    BeginX: int
-    BeginY: int
-    EndX: int
-    EndY: int
-    Format: int
-    PageNum: int
-    Path: str
-
-
-@dataclass
-class CaptureEnd(ParameterAction):
-    """화면 캡처 영역을 지정해 이미지로 저장한다."""
-
-    action_id: ClassVar[str] = "CaptureEnd"  # TODO: 런타임 검증 (셋명 기반 추정)
-    set_name: ClassVar[str] = "HCaptureEnd"
-    begin_x: int | None = None
-    begin_y: int | None = None
-    end_x: int | None = None
-    end_y: int | None = None
-    format: int | None = None
-    page_num: int | None = None
-    path: str | None = None
-
-    def fill(self, pset: object) -> None:
-        s = cast("HCaptureEndSet", pset)
-        if self.begin_x is not None:
-            s.BeginX = self.begin_x
-        if self.begin_y is not None:
-            s.BeginY = self.begin_y
-        if self.end_x is not None:
-            s.EndX = self.end_x
-        if self.end_y is not None:
-            s.EndY = self.end_y
-        if self.format is not None:
-            s.Format = self.format
-        if self.page_num is not None:
-            s.PageNum = self.page_num
-        if self.path is not None:
-            s.Path = self.path
-
-
 class HCertDRMSet(HasHSet, Protocol):
     """HParameterSet.HCertDRM 의 셋 Protocol."""
 
@@ -253,7 +122,9 @@ class HCertDRMSet(HasHSet, Protocol):
 class CertDRM(ParameterAction):
     """인증서 기반 DRM(문서 보안) 정보를 설정한다."""
 
-    action_id: ClassVar[str] = "CertDRM"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = (
+        "CertDRM"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    )
     set_name: ClassVar[str] = "HCertDRM"
     end_date: int | None = None
     limit_copy: int | None = None
@@ -368,7 +239,7 @@ class HCharShapeSet(HasHSet, Protocol):
 class CharShape(ParameterAction):
     """글자 모양(글꼴/크기/색/장평/자간 등)을 설정한다."""
 
-    action_id: ClassVar[str] = "CharShape"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "CharShape"
     set_name: ClassVar[str] = "HCharShape"
     bold: int | None = None
     diac_sym_mark: int | None = None
@@ -585,7 +456,8 @@ class HChartObjShapeSet(HasHSet, Protocol):
 class ChartObjShape(ParameterAction):
     """차트 개체 모양/속성을 설정한다."""
 
-    action_id: ClassVar[str] = "ChartObjShape"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # CreateAction 프로브 확정: InsertChart 액션의 SetID = ChartObjShape
+    action_id: ClassVar[str] = "InsertChart"
     set_name: ClassVar[str] = "HChartObjShape"
     chart_data_dialog_disable: int | None = None
     chart_group: int | None = None
@@ -611,7 +483,9 @@ class HCodeTableSet(HasHSet, Protocol):
 class CodeTable(ParameterAction):
     """코드(문자표) 입력 텍스트를 설정한다."""
 
-    action_id: ClassVar[str] = "CodeTable"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = (
+        "CodeTable"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    )
     set_name: ClassVar[str] = "HCodeTable"
     text: str | None = None
 
@@ -638,7 +512,7 @@ class HColDefSet(HasHSet, Protocol):
 class ColDef(ParameterAction):
     """단(다단) 정의(개수/구분선/간격 등)를 설정한다."""
 
-    action_id: ClassVar[str] = "ColDef"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "MultiColumn"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HColDef"
     count: int | None = None
     layout: int | None = None
@@ -677,7 +551,9 @@ class HCommPermissionSet(HasHSet, Protocol):
 class CommPermission(ParameterAction):
     """공통 권한(배포용 문서 권한)을 설정한다."""
 
-    action_id: ClassVar[str] = "CommPermission"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = (
+        "CommPermission"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    )
     set_name: ClassVar[str] = "HCommPermission"
 
     def fill(self, pset: object) -> None: ...
@@ -695,9 +571,7 @@ class HCompatibleDocumentSet(HasHSet, Protocol):
 class CompatibleDocument(ParameterAction):
     """문서 호환(대상 프로그램/버전) 설정을 적용한다."""
 
-    action_id: ClassVar[str] = (
-        "CompatibleDocument"  # TODO: 런타임 검증 (셋명 기반 추정)
-    )
+    action_id: ClassVar[str] = "CompatibleDocument"
     set_name: ClassVar[str] = "HCompatibleDocument"
     current_version: int | None = None
     default: int | None = None

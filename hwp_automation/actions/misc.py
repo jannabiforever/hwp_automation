@@ -25,7 +25,7 @@ class HAICommandSet(HasHSet, Protocol):
 class AICommand(ParameterAction):
     """AI 명령을 실행한다."""
 
-    action_id: ClassVar[str] = "AICommand"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "AICommand"
     set_name: ClassVar[str] = "HAICommand"
     command_id: int | None = None
     command_value: int | None = None
@@ -67,7 +67,8 @@ class HCCLMarkSet(HasHSet, Protocol):
 class CCLMark(ParameterAction):
     """CCL(저작물 이용 허락) 마크를 삽입한다."""
 
-    action_id: ClassVar[str] = "CCLMark"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "CCLMark"
     set_name: ClassVar[str] = "HCCLMark"
     image_size: int | None = None
     license_country: int | None = None
@@ -111,7 +112,8 @@ class HEPostSet(HasHSet, Protocol):
 class EPost(ParameterAction):
     """전자우편(e-Post) 발송 정보를 설정한다."""
 
-    action_id: ClassVar[str] = "EPost"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "EPost"
     set_name: ClassVar[str] = "HEPost"
     back_image: str | None = None
     desc1: str | None = None
@@ -166,9 +168,13 @@ class HQCorrectSet(HasHSet, Protocol):
 
 @dataclass
 class QCorrect(ParameterAction):
-    """빠른 교정(Quick Correct)을 실행한다."""
+    """빠른 교정(Quick Correct)을 실행한다.
 
-    action_id: ClassVar[str] = "QCorrect"  # TODO: 런타임 검증 (셋명 기반 추정)
+    동일 셋을 쓰는 다른 액션: QuickCorrect Run, QuickCorrect Edit,
+    QuickCorrect Sound, QuickCommand Run
+    """
+
+    action_id: ClassVar[str] = "QuickCorrect"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HQCorrect"
     hyper_link_run_key: int | None = None
     launcher_key: int | None = None
@@ -195,7 +201,8 @@ class HRWPasswordSet(HasHSet, Protocol):
 class RWPassword(ParameterAction):
     """읽기/쓰기 암호를 설정한다."""
 
-    action_id: ClassVar[str] = "RWPassword"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "RWPassword"
     set_name: ClassVar[str] = "HRWPassword"
     ask: int | None = None
     full_range: int | None = None
@@ -228,9 +235,12 @@ class HXMLOpenSaveSet(HasHSet, Protocol):
 
 @dataclass
 class XMLOpenSave(ParameterAction):
-    """XML 문서를 열거나 저장한다."""
+    """XML 문서를 열거나 저장한다.
 
-    action_id: ClassVar[str] = "XMLOpenSave"  # TODO: 런타임 검증 (셋명 기반 추정)
+    동일 셋을 쓰는 다른 액션: ASaveXMLDoc
+    """
+
+    action_id: ClassVar[str] = "AOpenXMLDoc"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HXMLOpenSave"
     argument: str | None = None
     open_flag: int | None = None
@@ -262,7 +272,7 @@ class HXMLSchemaSet(HasHSet, Protocol):
 class XMLSchema(ParameterAction):
     """XML 스키마/템플릿을 설정한다."""
 
-    action_id: ClassVar[str] = "XMLSchema"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "ACreateSchema"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HXMLSchema"
     hwp_file_name: str | None = None
     schema_file_name: str | None = None
@@ -304,7 +314,8 @@ class HXSecuritySet(HasHSet, Protocol):
 class XSecurity(ParameterAction):
     """전자 서명/암호화 보안 정보를 설정한다."""
 
-    action_id: ClassVar[str] = "XSecurity"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "XSecurity"
     set_name: ClassVar[str] = "HXSecurity"
     canonical_method: int | None = None
     certification_info: str | None = None

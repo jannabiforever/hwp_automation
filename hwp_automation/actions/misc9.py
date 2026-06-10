@@ -17,9 +17,12 @@ class HSelectionOptSet(HasHSet, Protocol):
 
 @dataclass
 class SelectionOpt(ParameterAction):
-    """선택 영역 옵션을 설정한다."""
+    """선택 영역 옵션을 설정한다.
 
-    action_id: ClassVar[str] = "SelectionOpt"  # TODO: 런타임 검증 (셋명 기반 추정)
+    동일 셋을 쓰는 다른 액션: Cut, Copy, Erase, TableDeleteCell
+    """
+
+    action_id: ClassVar[str] = "Paste"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HSelectionOpt"
     option: int | None = None
 
@@ -42,7 +45,9 @@ class HSolarToLunarSet(HasHSet, Protocol):
 class SolarToLunar(ParameterAction):
     """양력 날짜를 음력으로 변환한다."""
 
-    action_id: ClassVar[str] = "SolarToLunar"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = (
+        "SolarToLunar"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    )
     set_name: ClassVar[str] = "HSolarToLunar"
     day: int | None = None
     leap: int | None = None
@@ -81,7 +86,7 @@ class HSortSet(HasHSet, Protocol):
 class Sort(ParameterAction):
     """문단/필드를 정렬한다."""
 
-    action_id: ClassVar[str] = "Sort"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "Sort"  # 공식 문서 확인 — 블록 선택 필요
     set_name: ClassVar[str] = "HSort"
     check_extend_year: int | None = None
     check_from_rear: int | None = None
@@ -132,7 +137,7 @@ class HSpellingCheckSet(HasHSet, Protocol):
 class SpellingCheck(ParameterAction):
     """맞춤법 검사를 실행한다."""
 
-    action_id: ClassVar[str] = "SpellingCheck"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "SpellingCheck"
     set_name: ClassVar[str] = "HSpellingCheck"
     check_start: int | None = None
     notify_result: int | None = None
@@ -158,9 +163,12 @@ class HSumSet(HasHSet, Protocol):
 
 @dataclass
 class Sum(ParameterAction):
-    """선택 영역의 합계/평균을 계산한다."""
+    """선택 영역의 합계/평균을 계산한다.
 
-    action_id: ClassVar[str] = "Sum"  # TODO: 런타임 검증 (셋명 기반 추정)
+    동일 셋을 쓰는 다른 액션: Average
+    """
+
+    action_id: ClassVar[str] = "Sum"  # 공식 문서 확인 — 블록 선택 필요
     set_name: ClassVar[str] = "HSum"
     average: str | None = None
     comma: int | None = None
@@ -225,7 +233,7 @@ class HSummaryInfoSet(HasHSet, Protocol):
 class SummaryInfo(ParameterAction):
     """문서 요약(작성자/통계/시간 등) 정보를 설정한다."""
 
-    action_id: ClassVar[str] = "SummaryInfo"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "DocSummaryInfo"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HSummaryInfo"
     author: str | None = None
     change_image_ext_from: str | None = None
@@ -325,30 +333,6 @@ class SummaryInfo(ParameterAction):
             s.Words = self.words
 
 
-class HTabDefSet(HasHSet, Protocol):
-    """HParameterSet.HTabDef 의 셋 Protocol."""
-
-    AutoTabLeft: int
-    AutoTabRight: int
-
-
-@dataclass
-class TabDef(ParameterAction):
-    """탭 정의(자동 탭 좌/우)를 설정한다."""
-
-    action_id: ClassVar[str] = "TabDef"  # TODO: 런타임 검증 (셋명 기반 추정)
-    set_name: ClassVar[str] = "HTabDef"
-    auto_tab_left: int | None = None
-    auto_tab_right: int | None = None
-
-    def fill(self, pset: object) -> None:
-        s = cast("HTabDefSet", pset)
-        if self.auto_tab_left is not None:
-            s.AutoTabLeft = self.auto_tab_left
-        if self.auto_tab_right is not None:
-            s.AutoTabRight = self.auto_tab_right
-
-
 class HTrackChangeSet(HasHSet, Protocol):
     """HParameterSet.HTrackChange 의 셋 Protocol."""
 
@@ -371,7 +355,9 @@ class HTrackChangeSet(HasHSet, Protocol):
 class TrackChange(ParameterAction):
     """변경 내용 추적 표시 옵션을 설정한다."""
 
-    action_id: ClassVar[str] = "TrackChange"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = (
+        "TrackChange"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    )
     set_name: ClassVar[str] = "HTrackChange"
     change_color: int | None = None
     change_shape: int | None = None
@@ -433,7 +419,9 @@ class HTransTranslateSet(HasHSet, Protocol):
 class TransTranslate(ParameterAction):
     """선택 텍스트를 번역한다."""
 
-    action_id: ClassVar[str] = "TransTranslate"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = (
+        "TransTranslate"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    )
     set_name: ClassVar[str] = "HTransTranslate"
     translate_apply_id: int | None = None
     translate_apply_type: int | None = None
@@ -473,7 +461,7 @@ class HUserQCommandFileSet(HasHSet, Protocol):
 class UserQCommandFile(ParameterAction):
     """사용자 정의 명령(빠른 명령) 파일을 불러오거나 저장한다."""
 
-    action_id: ClassVar[str] = "UserQCommandFile"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "AQcommandMerge"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HUserQCommandFile"
     load_type: int | None = None
     save: int | None = None
@@ -521,7 +509,7 @@ class HVersionInfoSet(HasHSet, Protocol):
 class VersionInfo(ParameterAction):
     """문서 버전(이력) 정보를 설정한다."""
 
-    action_id: ClassVar[str] = "VersionInfo"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "VersionInfo"
     set_name: ClassVar[str] = "HVersionInfo"
     file_diff: int | None = None
     item_end_index: int | None = None
@@ -607,7 +595,7 @@ class HVfsAuthenticationSet(HasHSet, Protocol):
 class VfsAuthentication(ParameterAction):
     """가상 파일 시스템(VFS) 인증 정보를 설정한다."""
 
-    action_id: ClassVar[str] = "VfsAuthentication"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "VfsAuthentication"
     set_name: ClassVar[str] = "HVfsAuthentication"
     authentication_url: str | None = None
 

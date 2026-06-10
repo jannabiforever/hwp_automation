@@ -9,128 +9,6 @@ from .._com import HasHSet
 from .base import ParameterAction
 
 
-class HDocumentFilterDialogSet(HasHSet, Protocol):
-    """HParameterSet.HDocumentFilterDialog 의 셋 Protocol."""
-
-    DbfCodeType: int
-    DbfDelSpace: int
-    DbfReadType: int
-    DbfRecordEnd: int
-    DbfRecordNumbering: int
-    DbfRecordStart: int
-    DocImgSaveType: int
-    FlashBackgroundColor: int
-    FlashNextButton: int
-    FlashNonselectImagePath: str
-    FlashPageEnd: int
-    FlashPageStart: int
-    FlashSelectImagePath: str
-    HtmlCodeType: int
-    HtmlDefault: int
-    HtmlFilePath: str
-    HtmlSend: int
-    TextCodeType: int
-    TextDefault: int
-    TextFilePath: str
-    TextFontName: str
-    TextKeepAlign: int
-    TextReadType: int
-    UnicodeCodeType: int
-    UnicodeFilePath: str
-    UnicodeKeepAlign: int
-
-
-@dataclass
-class DocumentFilterDialog(ParameterAction):
-    """문서 입출력 필터(DBF/HTML/텍스트/유니코드/플래시) 변환 옵션을 설정한다."""
-
-    action_id: ClassVar[str] = (
-        "DocumentFilterDialog"  # TODO: 런타임 검증 (셋명 기반 추정)
-    )
-    set_name: ClassVar[str] = "HDocumentFilterDialog"
-    dbf_code_type: int | None = None
-    dbf_del_space: int | None = None
-    dbf_read_type: int | None = None
-    dbf_record_end: int | None = None
-    dbf_record_numbering: int | None = None
-    dbf_record_start: int | None = None
-    doc_img_save_type: int | None = None
-    flash_background_color: int | None = None
-    flash_next_button: int | None = None
-    flash_nonselect_image_path: str | None = None
-    flash_page_end: int | None = None
-    flash_page_start: int | None = None
-    flash_select_image_path: str | None = None
-    html_code_type: int | None = None
-    html_default: int | None = None
-    html_file_path: str | None = None
-    html_send: int | None = None
-    text_code_type: int | None = None
-    text_default: int | None = None
-    text_file_path: str | None = None
-    text_font_name: str | None = None
-    text_keep_align: int | None = None
-    text_read_type: int | None = None
-    unicode_code_type: int | None = None
-    unicode_file_path: str | None = None
-    unicode_keep_align: int | None = None
-
-    def fill(self, pset: object) -> None:
-        s = cast("HDocumentFilterDialogSet", pset)
-        if self.dbf_code_type is not None:
-            s.DbfCodeType = self.dbf_code_type
-        if self.dbf_del_space is not None:
-            s.DbfDelSpace = self.dbf_del_space
-        if self.dbf_read_type is not None:
-            s.DbfReadType = self.dbf_read_type
-        if self.dbf_record_end is not None:
-            s.DbfRecordEnd = self.dbf_record_end
-        if self.dbf_record_numbering is not None:
-            s.DbfRecordNumbering = self.dbf_record_numbering
-        if self.dbf_record_start is not None:
-            s.DbfRecordStart = self.dbf_record_start
-        if self.doc_img_save_type is not None:
-            s.DocImgSaveType = self.doc_img_save_type
-        if self.flash_background_color is not None:
-            s.FlashBackgroundColor = self.flash_background_color
-        if self.flash_next_button is not None:
-            s.FlashNextButton = self.flash_next_button
-        if self.flash_nonselect_image_path is not None:
-            s.FlashNonselectImagePath = self.flash_nonselect_image_path
-        if self.flash_page_end is not None:
-            s.FlashPageEnd = self.flash_page_end
-        if self.flash_page_start is not None:
-            s.FlashPageStart = self.flash_page_start
-        if self.flash_select_image_path is not None:
-            s.FlashSelectImagePath = self.flash_select_image_path
-        if self.html_code_type is not None:
-            s.HtmlCodeType = self.html_code_type
-        if self.html_default is not None:
-            s.HtmlDefault = self.html_default
-        if self.html_file_path is not None:
-            s.HtmlFilePath = self.html_file_path
-        if self.html_send is not None:
-            s.HtmlSend = self.html_send
-        if self.text_code_type is not None:
-            s.TextCodeType = self.text_code_type
-        if self.text_default is not None:
-            s.TextDefault = self.text_default
-        if self.text_file_path is not None:
-            s.TextFilePath = self.text_file_path
-        if self.text_font_name is not None:
-            s.TextFontName = self.text_font_name
-        if self.text_keep_align is not None:
-            s.TextKeepAlign = self.text_keep_align
-        if self.text_read_type is not None:
-            s.TextReadType = self.text_read_type
-        if self.unicode_code_type is not None:
-            s.UnicodeCodeType = self.unicode_code_type
-        if self.unicode_file_path is not None:
-            s.UnicodeFilePath = self.unicode_file_path
-        if self.unicode_keep_align is not None:
-            s.UnicodeKeepAlign = self.unicode_keep_align
-
-
 class HDocumentInfoSet(HasHSet, Protocol):
     """HParameterSet.HDocumentInfo 의 셋 Protocol."""
 
@@ -156,7 +34,7 @@ class HDocumentInfoSet(HasHSet, Protocol):
 class DocumentInfo(ParameterAction):
     """현재 문서의 위치/통계 정보를 조회한다."""
 
-    action_id: ClassVar[str] = "DocumentInfo"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "DocumentInfo"
     set_name: ClassVar[str] = "HDocumentInfo"
     cur_ctrl: int | None = None
     cur_para: int | None = None
@@ -224,7 +102,9 @@ class HFindImagePathSet(HasHSet, Protocol):
 class FindImagePath(ParameterAction):
     """그림 찾기 경로를 설정한다."""
 
-    action_id: ClassVar[str] = "FindImagePath"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = (
+        "FindImagePath"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    )
     set_name: ClassVar[str] = "HFindImagePath"
     find_image_path_file: str | None = None
     find_image_path_folder: str | None = None
@@ -270,9 +150,13 @@ class HFindReplaceSet(HasHSet, Protocol):
 
 @dataclass
 class FindReplace(ParameterAction):
-    """문자열 찾기/바꾸기 옵션을 설정한다."""
+    """문자열 찾기/바꾸기 옵션을 설정한다.
 
-    action_id: ClassVar[str] = "FindReplace"  # TODO: 런타임 검증 (셋명 기반 추정)
+    동일 셋을 쓰는 다른 액션: ExecReplace, RepeatFind, ForwardFind, BackwardFind,
+    FindDlg, ReplaceDlg, DocFindInit, DocFindEnd
+    """
+
+    action_id: ClassVar[str] = "AllReplace"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HFindReplace"
     all_word_forms: int | None = None
     auto_spell: int | None = None
@@ -349,7 +233,9 @@ class HFrequentComponentSet(HasHSet, Protocol):
 class FrequentComponent(ParameterAction):
     """자주 쓰는 구성요소 처리 결과를 조회한다."""
 
-    action_id: ClassVar[str] = "FrequentComponent"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = (
+        "FrequentComponent"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    )
     set_name: ClassVar[str] = "HFrequentComponent"
     frequent_result: int | None = None
 
@@ -377,7 +263,7 @@ class FrequentComponentData(ParameterAction):
     """자주 쓰는 구성요소 데이터를 설정한다."""
 
     action_id: ClassVar[str] = (
-        "FrequentComponentData"  # TODO: 런타임 검증 (셋명 기반 추정)
+        "FrequentComponentData"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
     )
     set_name: ClassVar[str] = "HFrequentComponentData"
     frequent_name: str | None = None
@@ -421,7 +307,9 @@ class HImportCellDataSet(HasHSet, Protocol):
 class ImportCellData(ParameterAction):
     """외부 파일에서 셀 데이터를 가져온다."""
 
-    action_id: ClassVar[str] = "ImportCellData"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = (
+        "ImportCellData"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    )
     set_name: ClassVar[str] = "HImportCellData"
     auto_create_document: int | None = None
     filepath: str | None = None
@@ -448,7 +336,7 @@ class ImportCellData_SelectedData(ParameterAction):
     """가져올 셀 데이터의 선택 항목(태그 목록)을 지정한다."""
 
     action_id: ClassVar[str] = (
-        "ImportCellData_SelectedData"  # TODO: 런타임 검증 (셋명 기반 추정)
+        "ImportCellData_SelectedData"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
     )
     set_name: ClassVar[str] = "HImportCellData_SelectedData"
     tag_list: str | None = None
@@ -474,9 +362,7 @@ class HInsertFieldTemplateSet(HasHSet, Protocol):
 class InsertFieldTemplate(ParameterAction):
     """필드 템플릿을 삽입한다."""
 
-    action_id: ClassVar[str] = (
-        "InsertFieldTemplate"  # TODO: 런타임 검증 (셋명 기반 추정)
-    )
+    action_id: ClassVar[str] = "InsertFieldTemplate"
     set_name: ClassVar[str] = "HInsertFieldTemplate"
     editable: int | None = None
     show_single: int | None = None
@@ -518,7 +404,7 @@ class HInsertFileSet(HasHSet, Protocol):
 class InsertFile(ParameterAction):
     """현재 문서에 다른 파일을 끼워 넣는다."""
 
-    action_id: ClassVar[str] = "InsertFile"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "InsertFile"
     set_name: ClassVar[str] = "HInsertFile"
     file_arg: str | None = None
     file_format: str | None = None
@@ -549,54 +435,6 @@ class InsertFile(ParameterAction):
             s.filename = self.filename
 
 
-class HKeyIndicatorSet(HasHSet, Protocol):
-    """HParameterSet.HKeyIndicator 의 셋 Protocol."""
-
-    CtrlName: str
-    CurrentColumn: int
-    CurrentLineNo: int
-    CurrentSection: int
-    HorzPos: int
-    PrintPageNo: int
-    SecCount: int
-    WriteOver: int
-
-
-@dataclass
-class KeyIndicator(ParameterAction):
-    """상태 표시줄의 키 인디케이터 정보를 조회한다."""
-
-    action_id: ClassVar[str] = "KeyIndicator"  # TODO: 런타임 검증 (셋명 기반 추정)
-    set_name: ClassVar[str] = "HKeyIndicator"
-    ctrl_name: str | None = None
-    current_column: int | None = None
-    current_line_no: int | None = None
-    current_section: int | None = None
-    horz_pos: int | None = None
-    print_page_no: int | None = None
-    sec_count: int | None = None
-    write_over: int | None = None
-
-    def fill(self, pset: object) -> None:
-        s = cast("HKeyIndicatorSet", pset)
-        if self.ctrl_name is not None:
-            s.CtrlName = self.ctrl_name
-        if self.current_column is not None:
-            s.CurrentColumn = self.current_column
-        if self.current_line_no is not None:
-            s.CurrentLineNo = self.current_line_no
-        if self.current_section is not None:
-            s.CurrentSection = self.current_section
-        if self.horz_pos is not None:
-            s.HorzPos = self.horz_pos
-        if self.print_page_no is not None:
-            s.PrintPageNo = self.print_page_no
-        if self.sec_count is not None:
-            s.SecCount = self.sec_count
-        if self.write_over is not None:
-            s.WriteOver = self.write_over
-
-
 class HKeyMacroSet(HasHSet, Protocol):
     """HParameterSet.HKeyMacro 의 셋 Protocol."""
 
@@ -607,9 +445,12 @@ class HKeyMacroSet(HasHSet, Protocol):
 
 @dataclass
 class KeyMacro(ParameterAction):
-    """키 매크로를 실행한다."""
+    """키 매크로를 실행한다.
 
-    action_id: ClassVar[str] = "KeyMacro"  # TODO: 런타임 검증 (셋명 기반 추정)
+    (MacroRepeatDlg 는 2005 문서상 같은 셋이나 런타임 SetID 가 ScriptMacro 라 제외.)
+    """
+
+    action_id: ClassVar[str] = "MacroDefine"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HKeyMacro"
     repeat_count: int | None = None
     index: int | None = None

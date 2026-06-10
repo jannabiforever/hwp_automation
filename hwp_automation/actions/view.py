@@ -24,7 +24,8 @@ class HViewColorThemeSet(HasHSet, Protocol):
 class ViewColorTheme(ParameterAction):
     """화면 표시 색상 테마를 설정한다."""
 
-    action_id: ClassVar[str] = "ViewColorTheme"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "ViewColorTheme"
     set_name: ClassVar[str] = "HViewColorTheme"
     color_template: int | None = None
     view_color_custom_back: int | None = None
@@ -66,9 +67,12 @@ class HViewPropertiesSet(HasHSet, Protocol):
 
 @dataclass
 class ViewProperties(ParameterAction):
-    """화면 보기 속성(확대/축소·페이지 방향 등)을 설정한다."""
+    """화면 보기 속성(확대/축소·페이지 방향 등)을 설정한다.
 
-    action_id: ClassVar[str] = "ViewProperties"  # TODO: 런타임 검증 (셋명 기반 추정)
+    동일 셋을 쓰는 다른 액션: ViewZoomNormal, ViewZoomFitPage, ViewZoomFitWidth
+    """
+
+    action_id: ClassVar[str] = "ViewZoom"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HViewProperties"
     drag_drop: int | None = None
     mouse_wheel_dir: int | None = None
@@ -103,31 +107,3 @@ class ViewProperties(ParameterAction):
             s.ZoomRatio = self.zoom_ratio
         if self.zoom_type is not None:
             s.ZoomType = self.zoom_type
-
-
-class HViewStatusSet(HasHSet, Protocol):
-    """HParameterSet.HViewStatus 의 셋 Protocol."""
-
-    ViewPosX: int
-    ViewPosY: int
-    type: int
-
-
-@dataclass
-class ViewStatus(ParameterAction):
-    """화면 보기 상태(스크롤 위치 등)를 설정한다."""
-
-    action_id: ClassVar[str] = "ViewStatus"  # TODO: 런타임 검증 (셋명 기반 추정)
-    set_name: ClassVar[str] = "HViewStatus"
-    view_pos_x: int | None = None
-    view_pos_y: int | None = None
-    type: int | None = None
-
-    def fill(self, pset: object) -> None:
-        s = cast("HViewStatusSet", pset)
-        if self.view_pos_x is not None:
-            s.ViewPosX = self.view_pos_x
-        if self.view_pos_y is not None:
-            s.ViewPosY = self.view_pos_y
-        if self.type is not None:
-            s.type = self.type

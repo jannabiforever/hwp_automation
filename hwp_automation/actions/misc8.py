@@ -27,7 +27,7 @@ class HPasswordSet(HasHSet, Protocol):
 class Password(ParameterAction):
     """문서 열기/저장 암호를 설정한다."""
 
-    action_id: ClassVar[str] = "Password"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "FilePassword"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HPassword"
     ask: int | None = None
     dialog_type: int | None = None
@@ -72,7 +72,7 @@ class HPasteHtmlSet(HasHSet, Protocol):
 class PasteHtml(ParameterAction):
     """HTML 형식의 내용을 붙여넣는다."""
 
-    action_id: ClassVar[str] = "PasteHtml"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "PasteHtmlDialog"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HPasteHtml"
     default: int | None = None
     format: int | None = None
@@ -96,7 +96,7 @@ class HPictureChangeSet(HasHSet, Protocol):
 class PictureChange(ParameterAction):
     """그림 개체의 원본 그림을 바꾼다."""
 
-    action_id: ClassVar[str] = "PictureChange"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "PictureChange"
     set_name: ClassVar[str] = "HPictureChange"
     picture_embed: int | None = None
     picture_path: str | None = None
@@ -119,7 +119,9 @@ class HPluginCreationSet(HasHSet, Protocol):
 class PluginCreation(ParameterAction):
     """플러그인(OLE) 개체를 삽입한다."""
 
-    action_id: ClassVar[str] = "PluginCreation"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = (
+        "PluginCreation"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    )
     set_name: ClassVar[str] = "HPluginCreation"
     clsid: str | None = None
 
@@ -146,7 +148,7 @@ class HPreferenceSet(HasHSet, Protocol):
 class Preference(ParameterAction):
     """문서/편집 환경 설정을 지정한다."""
 
-    action_id: ClassVar[str] = "Preference"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "Preference"
     set_name: ClassVar[str] = "HPreference"
     apply_forbidden: int | None = None
     apply_link_attr: int | None = None
@@ -209,11 +211,12 @@ class HPrivateInfoSecuritySet(HasHSet, Protocol):
 
 @dataclass
 class PrivateInfoSecurity(ParameterAction):
-    """개인 정보 보호(검색/가림) 옵션을 설정한다."""
+    """개인 정보 보호(검색/가림) 옵션을 설정한다.
 
-    action_id: ClassVar[str] = (
-        "PrivateInfoSecurity"  # TODO: 런타임 검증 (셋명 기반 추정)
-    )
+    TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요.
+    """
+
+    action_id: ClassVar[str] = "PrivateInfoSecurity"
     set_name: ClassVar[str] = "HPrivateInfoSecurity"
     account: int | None = None
     address: int | None = None
@@ -312,7 +315,9 @@ class HPronounceInfoSet(HasHSet, Protocol):
 class PronounceInfo(ParameterAction):
     """덧말(발음 표기) 정보를 설정한다."""
 
-    action_id: ClassVar[str] = "PronounceInfo"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = (
+        "PronounceInfo"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    )
     set_name: ClassVar[str] = "HPronounceInfo"
     font_name: str | None = None
     hanja: int | None = None
@@ -354,7 +359,9 @@ class HRangeTagShapeSet(HasHSet, Protocol):
 class RangeTagShape(ParameterAction):
     """구간 태그의 표시 모양을 설정한다."""
 
-    action_id: ClassVar[str] = "RangeTagShape"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = (
+        "RangeTagShape"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    )
     set_name: ClassVar[str] = "HRangeTagShape"
     color: int | None = None
     shape: int | None = None
@@ -380,7 +387,9 @@ class HRevisionDefSet(HasHSet, Protocol):
 class RevisionDef(ParameterAction):
     """변경 추적(교정 부호) 표시를 설정한다."""
 
-    action_id: ClassVar[str] = "RevisionDef"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = (
+        "RevisionDef"  # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    )
     set_name: ClassVar[str] = "HRevisionDef"
     begin_pos: int | None = None
     margin: int | None = None
@@ -410,9 +419,12 @@ class HScriptMacroSet(HasHSet, Protocol):
 
 @dataclass
 class ScriptMacro(ParameterAction):
-    """스크립트 매크로를 실행한다."""
+    """스크립트 매크로를 실행한다.
 
-    action_id: ClassVar[str] = "ScriptMacro"  # TODO: 런타임 검증 (셋명 기반 추정)
+    동일 셋을 쓰는 다른 액션: ScrMacroRepeatDlg
+    """
+
+    action_id: ClassVar[str] = "ScrMacroDefine"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HScriptMacro"
     detail: str | None = None
     repeat_count: int | None = None
@@ -429,38 +441,6 @@ class ScriptMacro(ParameterAction):
             s.index = self.index
         if self.name is not None:
             s.name = self.name
-
-
-class HScrollPosInfoSet(HasHSet, Protocol):
-    """HParameterSet.HScrollPosInfo 의 셋 Protocol."""
-
-    HorzLimitPos: int
-    HorzPos: int
-    VertLimitPos: int
-    VertPos: int
-
-
-@dataclass
-class ScrollPosInfo(ParameterAction):
-    """화면 스크롤 위치를 설정한다."""
-
-    action_id: ClassVar[str] = "ScrollPosInfo"  # TODO: 런타임 검증 (셋명 기반 추정)
-    set_name: ClassVar[str] = "HScrollPosInfo"
-    horz_limit_pos: int | None = None
-    horz_pos: int | None = None
-    vert_limit_pos: int | None = None
-    vert_pos: int | None = None
-
-    def fill(self, pset: object) -> None:
-        s = cast("HScrollPosInfoSet", pset)
-        if self.horz_limit_pos is not None:
-            s.HorzLimitPos = self.horz_limit_pos
-        if self.horz_pos is not None:
-            s.HorzPos = self.horz_pos
-        if self.vert_limit_pos is not None:
-            s.VertLimitPos = self.vert_limit_pos
-        if self.vert_pos is not None:
-            s.VertPos = self.vert_pos
 
 
 class HSecDefSet(HasHSet, Protocol):
@@ -496,9 +476,13 @@ class HSecDefSet(HasHSet, Protocol):
 
 @dataclass
 class SecDef(ParameterAction):
-    """구역(섹션) 정의를 설정한다."""
+    """구역(섹션) 정의를 설정한다.
 
-    action_id: ClassVar[str] = "SecDef"  # TODO: 런타임 검증 (셋명 기반 추정)
+    동일 셋을 쓰는 다른 액션: ModifySection, PageBorder, FootnoteOption,
+    OutlineNumber, MemoShape
+    """
+
+    action_id: ClassVar[str] = "PageSetup"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HSecDef"
     char_grid: int | None = None
     equation_number: int | None = None

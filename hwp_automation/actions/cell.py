@@ -9,78 +9,6 @@ from .._com import HasHSet
 from .base import ParameterAction
 
 
-class HCellSet(HasHSet, Protocol):
-    """HParameterSet.HCell 의 셋 Protocol."""
-
-    Dirty: int
-    Editable: int
-    HasMargin: int
-    Header: int
-    Height: int
-    LineWrap: int
-    MarginBottom: int
-    MarginLeft: int
-    MarginRight: int
-    MarginTop: int
-    Protected: int
-    TextDirection: int
-    VertAlign: int
-    Width: int
-
-
-@dataclass
-class Cell(ParameterAction):
-    """표 셀 속성을 설정한다."""
-
-    action_id: ClassVar[str] = "Cell"  # TODO: 런타임 검증 (셋명 기반 추정)
-    set_name: ClassVar[str] = "HCell"
-    dirty: int | None = None
-    editable: int | None = None
-    has_margin: int | None = None
-    header: int | None = None
-    height: int | None = None
-    line_wrap: int | None = None
-    margin_bottom: int | None = None
-    margin_left: int | None = None
-    margin_right: int | None = None
-    margin_top: int | None = None
-    protected: int | None = None
-    text_direction: int | None = None
-    vert_align: int | None = None
-    width: int | None = None
-
-    def fill(self, pset: object) -> None:
-        s = cast("HCellSet", pset)
-        if self.dirty is not None:
-            s.Dirty = self.dirty
-        if self.editable is not None:
-            s.Editable = self.editable
-        if self.has_margin is not None:
-            s.HasMargin = self.has_margin
-        if self.header is not None:
-            s.Header = self.header
-        if self.height is not None:
-            s.Height = self.height
-        if self.line_wrap is not None:
-            s.LineWrap = self.line_wrap
-        if self.margin_bottom is not None:
-            s.MarginBottom = self.margin_bottom
-        if self.margin_left is not None:
-            s.MarginLeft = self.margin_left
-        if self.margin_right is not None:
-            s.MarginRight = self.margin_right
-        if self.margin_top is not None:
-            s.MarginTop = self.margin_top
-        if self.protected is not None:
-            s.Protected = self.protected
-        if self.text_direction is not None:
-            s.TextDirection = self.text_direction
-        if self.vert_align is not None:
-            s.VertAlign = self.vert_align
-        if self.width is not None:
-            s.Width = self.width
-
-
 class HCellBorderFillSet(HasHSet, Protocol):
     """HParameterSet.HCellBorderFill 의 셋 Protocol."""
 
@@ -124,9 +52,15 @@ class HCellBorderFillSet(HasHSet, Protocol):
 
 @dataclass
 class CellBorderFill(ParameterAction):
-    """표 셀의 테두리와 배경을 설정한다."""
+    """표 셀의 테두리와 배경을 설정한다.
 
-    action_id: ClassVar[str] = "CellBorderFill"  # TODO: 런타임 검증 (셋명 기반 추정)
+    동일 셋을 쓰는 다른 액션: CellBorder, CellFill, CellZoneBorderFill,
+    CellZoneBorder, CellZoneFill, TableCellShadeInc, TableCellShadeDec
+    """
+
+    action_id: ClassVar[str] = (
+        "CellBorderFill"  # 공식 문서 확인 — 표 안에서만 실행 가능
+    )
     set_name: ClassVar[str] = "HCellBorderFill"
     apply_border_to_edge: int | None = None
     apply_to: int | None = None
@@ -252,9 +186,12 @@ class HCellRangeRowColSet(HasHSet, Protocol):
 
 @dataclass
 class CellRangeRowCol(ParameterAction):
-    """표 셀 범위를 행/열 인덱스로 지정한다."""
+    """표 셀 범위를 행/열 인덱스로 지정한다.
 
-    action_id: ClassVar[str] = "CellRangeRowCol"  # TODO: 런타임 검증 (셋명 기반 추정)
+    TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    """
+
+    action_id: ClassVar[str] = "CellRangeRowCol"
     set_name: ClassVar[str] = "HCellRangeRowCol"
     end_col: int | None = None
     end_row: int | None = None

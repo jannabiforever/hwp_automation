@@ -83,7 +83,7 @@ class HPrintSet(HasHSet, Protocol):
 class Print(ParameterAction):
     """문서를 인쇄한다."""
 
-    action_id: ClassVar[str] = "Print"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "Print"
     set_name: ClassVar[str] = "HPrint"
     binder_hole: int | None = None
     binder_hole_type: int | None = None
@@ -302,7 +302,7 @@ class HPrintToImageSet(HasHSet, Protocol):
 class PrintToImage(ParameterAction):
     """문서를 이미지 파일로 인쇄한다."""
 
-    action_id: ClassVar[str] = "PrintToImage"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "PrintToImage"
     set_name: ClassVar[str] = "HPrintToImage"
     format: int | None = None
     height: int | None = None
@@ -363,7 +363,8 @@ class HPrintWatermarkSet(HasHSet, Protocol):
 class PrintWatermark(ParameterAction):
     """인쇄 시 워터마크를 설정한다."""
 
-    action_id: ClassVar[str] = "PrintWatermark"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "PrintWatermark"
     set_name: ClassVar[str] = "HPrintWatermark"
     alpha_image: int | None = None
     alpha_text: int | None = None

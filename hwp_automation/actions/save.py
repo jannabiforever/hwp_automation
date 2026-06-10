@@ -29,7 +29,8 @@ class HSaveAsImageSet(HasHSet, Protocol):
 class SaveAsImage(ParameterAction):
     """현재 문서를 이미지로 저장한다."""
 
-    action_id: ClassVar[str] = "SaveAsImage"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "SaveAsImage"
     set_name: ClassVar[str] = "HSaveAsImage"
     all_format: int | None = None
     del_cutting: int | None = None
@@ -80,7 +81,7 @@ class HSaveFootnoteSet(HasHSet, Protocol):
 class SaveFootnote(ParameterAction):
     """각주/미주 내용을 파일로 저장한다."""
 
-    action_id: ClassVar[str] = "SaveFootnote"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "SaveFootnote"
     set_name: ClassVar[str] = "HSaveFootnote"
     flag: int | None = None
     filename: str | None = None
@@ -108,7 +109,8 @@ class HSaveUserInfoFileSet(HasHSet, Protocol):
 class SaveUserInfoFile(ParameterAction):
     """사용자 정보 파일을 저장한다."""
 
-    action_id: ClassVar[str] = "SaveUserInfoFile"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "SaveUserInfoFile"
     set_name: ClassVar[str] = "HSaveUserInfoFile"
     exist_macro_idiom_path: int | None = None
     exist_templ_doc_path: int | None = None

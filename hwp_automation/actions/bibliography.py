@@ -74,7 +74,8 @@ class HBibliographySet(HasHSet, Protocol):
 class Bibliography(ParameterAction):
     """참고문헌 항목을 삽입한다."""
 
-    action_id: ClassVar[str] = "Bibliography"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "Bibliography"
     set_name: ClassVar[str] = "HBibliography"
     bib_cite: str | None = None
     bib_guid: str | None = None
@@ -257,7 +258,8 @@ class HBibliographyAllSet(HasHSet, Protocol):
 class BibliographyAll(ParameterAction):
     """문서의 모든 참고문헌을 갱신한다."""
 
-    action_id: ClassVar[str] = "BibliographyAll"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "BibliographyAll"
     set_name: ClassVar[str] = "HBibliographyAll"
 
     def fill(self, pset: object) -> None: ...
@@ -277,7 +279,8 @@ class HBibliographyNameSet(HasHSet, Protocol):
 class BibliographyName(ParameterAction):
     """참고문헌 항목의 저자/이름 정보를 설정한다."""
 
-    action_id: ClassVar[str] = "BibliographyName"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "BibliographyName"
     set_name: ClassVar[str] = "HBibliographyName"
     bib_name_corperate: int | None = None
     bib_name_first: str | None = None

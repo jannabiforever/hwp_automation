@@ -17,9 +17,12 @@ class HMetaDataSet(HasHSet, Protocol):
 
 @dataclass
 class MetaData(ParameterAction):
-    """문서 메타데이터를 설정한다."""
+    """문서 메타데이터를 설정한다.
 
-    action_id: ClassVar[str] = "MetaData"  # TODO: 런타임 검증 (셋명 기반 추정)
+    TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    """
+
+    action_id: ClassVar[str] = "MetaData"
     set_name: ClassVar[str] = "HMetaData"
     meta_data_tag: str | None = None
 
@@ -40,7 +43,7 @@ class HMetaTagSet(HasHSet, Protocol):
 class MetaTag(ParameterAction):
     """메타태그를 설정한다."""
 
-    action_id: ClassVar[str] = "MetaTag"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "MetaTag"
     set_name: ClassVar[str] = "HMetaTag"
     meta_tag_inst_id: int | None = None
     meta_tag_name: str | None = None
@@ -61,9 +64,12 @@ class HMetaTagDeleteSet(HasHSet, Protocol):
 
 @dataclass
 class MetaTagDelete(ParameterAction):
-    """메타태그를 삭제한다."""
+    """메타태그를 삭제한다.
 
-    action_id: ClassVar[str] = "MetaTagDelete"  # TODO: 런타임 검증 (셋명 기반 추정)
+    TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    """
+
+    action_id: ClassVar[str] = "MetaTagDelete"
     set_name: ClassVar[str] = "HMetaTagDelete"
     meta_tag_inst_id: int | None = None
 

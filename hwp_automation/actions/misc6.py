@@ -28,9 +28,12 @@ class HGridInfoSet(HasHSet, Protocol):
 
 @dataclass
 class GridInfo(ParameterAction):
-    """격자(그리드) 정보를 설정한다."""
+    """격자(그리드) 정보를 설정한다.
 
-    action_id: ClassVar[str] = "GridInfo"  # TODO: 런타임 검증 (셋명 기반 추정)
+    동일 셋을 쓰는 다른 액션: ViewShowGrid
+    """
+
+    action_id: ClassVar[str] = "ViewGridOption"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HGridInfo"
     align: int | None = None
     horz_align: int | None = None
@@ -83,7 +86,7 @@ class HHeaderFooterSet(HasHSet, Protocol):
 class HeaderFooter(ParameterAction):
     """머리말/꼬리말 종류를 설정한다."""
 
-    action_id: ClassVar[str] = "HeaderFooter"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "HeaderFooter"
     set_name: ClassVar[str] = "HHeaderFooter"
     type: int | None = None
 
@@ -106,7 +109,7 @@ class HHncMessageBoxSet(HasHSet, Protocol):
 class HncMessageBox(ParameterAction):
     """한컴 메시지 박스를 표시한다."""
 
-    action_id: ClassVar[str] = "HncMessageBox"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "MessageBox"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HHncMessageBox"
     caption: str | None = None
     flag: int | None = None
@@ -135,7 +138,8 @@ class HHtmlPlusExportSet(HasHSet, Protocol):
 class HtmlPlusExport(ParameterAction):
     """HTML+ 내보내기 형식을 설정한다."""
 
-    action_id: ClassVar[str] = "HtmlPlusExport"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "HtmlPlusExport"
     set_name: ClassVar[str] = "HHtmlPlusExport"
     html_export_type: int | None = None
 
@@ -157,9 +161,12 @@ class HHyperLinkSet(HasHSet, Protocol):
 
 @dataclass
 class HyperLink(ParameterAction):
-    """하이퍼링크를 삽입한다."""
+    """하이퍼링크를 삽입한다.
 
-    action_id: ClassVar[str] = "HyperLink"  # TODO: 런타임 검증 (셋명 기반 추정)
+    동일 셋을 쓰는 다른 액션: Hyperlink, ModifyHyperlink
+    """
+
+    action_id: ClassVar[str] = "InsertHyperlink"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HHyperLink"
     command: str | None = None
     direct_insert: int | None = None
@@ -192,7 +199,7 @@ class HHyperlinkJumpSet(HasHSet, Protocol):
 class HyperlinkJump(ParameterAction):
     """하이퍼링크 대상으로 이동한다."""
 
-    action_id: ClassVar[str] = "HyperlinkJump"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "HyperlinkJump"  # 공식 문서 확인 — 하이퍼링크 존재 필요
     set_name: ClassVar[str] = "HHyperlinkJump"
     source: str | None = None
     target: str | None = None
@@ -225,7 +232,7 @@ class HIdiomSet(HasHSet, Protocol):
 class Idiom(ParameterAction):
     """상용구를 입력한다."""
 
-    action_id: ClassVar[str] = "Idiom"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "Idiom"
     set_name: ClassVar[str] = "HIdiom"
     block_mode: int | None = None
     end_flags: int | None = None
@@ -276,7 +283,7 @@ class HIndexMarkSet(HasHSet, Protocol):
 class IndexMark(ParameterAction):
     """찾아보기 표시를 삽입한다."""
 
-    action_id: ClassVar[str] = "IndexMark"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "IndexMark"
     set_name: ClassVar[str] = "HIndexMark"
     first: str | None = None
     second: str | None = None
@@ -300,7 +307,8 @@ class HInternetSet(HasHSet, Protocol):
 class Internet(ParameterAction):
     """인터넷 주소(URL)를 연다."""
 
-    action_id: ClassVar[str] = "Internet"  # TODO: 런타임 검증 (셋명 기반 추정)
+    # TODO: 미검증 — 공식 문서에 없음, CreateAction 프로브 필요
+    action_id: ClassVar[str] = "Internet"
     set_name: ClassVar[str] = "HInternet"
     open_url_string: str | None = None
     open_url_where: int | None = None
@@ -335,7 +343,7 @@ class HLabelSet(HasHSet, Protocol):
 class Label(ParameterAction):
     """라벨 문서 형식을 설정한다."""
 
-    action_id: ClassVar[str] = "Label"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "LabelTemplate"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HLabel"
     box_length: int | None = None
     box_margin_hor: int | None = None
@@ -393,7 +401,7 @@ class HLinkDocumentSet(HasHSet, Protocol):
 class LinkDocument(ParameterAction):
     """문서를 연결(링크)한다."""
 
-    action_id: ClassVar[str] = "LinkDocument"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "LinkDocument"
     set_name: ClassVar[str] = "HLinkDocument"
     footnote_inherit: int | None = None
     page_inherit: int | None = None
@@ -427,7 +435,7 @@ class HLoadUserInfoFileSet(HasHSet, Protocol):
 class LoadUserInfoFile(ParameterAction):
     """사용자 정보 파일을 불러온다."""
 
-    action_id: ClassVar[str] = "LoadUserInfoFile"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "ALoadUserInfoFile"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HLoadUserInfoFile"
     delete_cur_user_info: int | None = None
     exist_macro_idiom_path: int | None = None

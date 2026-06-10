@@ -19,7 +19,7 @@ class HConvertCaseSet(HasHSet, Protocol):
 class ConvertCase(ParameterAction):
     """선택 영역의 영문 대소문자를 변환한다."""
 
-    action_id: ClassVar[str] = "ConvertCase"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "ConvertCase"
     set_name: ClassVar[str] = "HConvertCase"
     type: int | None = None
 
@@ -42,9 +42,12 @@ class HConvertFullHalfSet(HasHSet, Protocol):
 
 @dataclass
 class ConvertFullHalf(ParameterAction):
-    """선택 영역의 전각/반각 문자를 변환한다."""
+    """선택 영역의 전각/반각 문자를 변환한다.
 
-    action_id: ClassVar[str] = "ConvertFullHalf"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id는 공식 문서 확인 (ActionObject.pdf).
+    """
+
+    action_id: ClassVar[str] = "ConvertFullHalfWidth"
     set_name: ClassVar[str] = "HConvertFullHalf"
     alpha: int | None = None
     gata: int | None = None
@@ -79,7 +82,7 @@ class HConvertHiraToGataSet(HasHSet, Protocol):
 class ConvertHiraToGata(ParameterAction):
     """선택 영역의 히라가나/가타카나를 변환한다."""
 
-    action_id: ClassVar[str] = "ConvertHiraToGata"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "ConvertHiraGata"  # 공식 문서 확인 (ActionObject.pdf)
     set_name: ClassVar[str] = "HConvertHiraToGata"
     type: int | None = None
 
@@ -99,7 +102,7 @@ class HConvertJianFanSet(HasHSet, Protocol):
 class ConvertJianFan(ParameterAction):
     """선택 영역의 중국어 간체/번체를 변환한다."""
 
-    action_id: ClassVar[str] = "ConvertJianFan"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "ConvertJianFan"
     set_name: ClassVar[str] = "HConvertJianFan"
     type: int | None = None
 
@@ -124,7 +127,7 @@ class HConvertToHangulSet(HasHSet, Protocol):
 class ConvertToHangul(ParameterAction):
     """선택 영역의 문자를 한글로 변환한다."""
 
-    action_id: ClassVar[str] = "ConvertToHangul"  # TODO: 런타임 검증 (셋명 기반 추정)
+    action_id: ClassVar[str] = "ConvertToHangul"
     set_name: ClassVar[str] = "HConvertToHangul"
     gata: int | None = None
     gu: int | None = None
