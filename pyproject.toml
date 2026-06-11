@@ -1,8 +1,9 @@
 [project]
 name = "hwp-automation-v2"
 version = "0.1.0"
-description = ""
+description = "한/글(HWP) COM 자동화를 위한 타입 안전 Python 라이브러리"
 readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.12"
 dependencies = [
     "pywin32>=312",
